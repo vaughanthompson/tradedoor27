@@ -1,0 +1,24 @@
+// responsive.styl
+
+hide-at-breakpoint()
+    display none !important
+
+// Mobile
+@media screen and (max-width: (tablet-start - 0.02px))
+    .hide-m
+        hide-at-breakpoint()
+
+// Tablet
+@media screen and (min-width: tablet-start) and (max-width: (laptop-start - 0.02px))
+    .hide-t
+        hide-at-breakpoint()
+
+// Laptop
+@media screen and (min-width: laptop-start) and (max-width: laptop-end)
+    .hide-l
+        hide-at-breakpoint()
+
+// Large screen
+@media screen and (min-width: (laptop-end + 1px))
+    .hide-xl
+        hide-at-breakpoint()
