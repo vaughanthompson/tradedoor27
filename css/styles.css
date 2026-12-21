@@ -152,6 +152,7 @@ template {
   --bg-surface: rgba(15, 15, 15, 1);
   --bg-extreme: rgba(0, 0, 0, 1);
   --text-primary: rgba(255, 255, 255, 1);
+  --nav-chevron: rgba(255, 255, 255, 1);
   --text-secondary: rgba(170, 170, 170, 1);
   --text-muted: rgba(136, 136, 136, 1);
   --border-primary: rgba(37, 37, 37, 1);
@@ -174,6 +175,7 @@ template {
   --bg-surface: rgba(237, 237, 237, 1);
   --bg-extreme: rgba(255, 255, 255, 1);
   --text-primary: rgba(17, 17, 17, 1);
+  --nav-chevron: var(--text-primary);
   --text-secondary: rgba(85, 85, 85, 1);
   --text-muted: rgba(102, 102, 102, 1);
   --border-primary: rgba(221, 221, 221, 1);
@@ -1361,7 +1363,7 @@ html.menu-open {
   stroke-width: 3;
 }
 :root[data-theme='light'] #mobile-menu .menu-close {
-  color: rgba(0, 0, 0, 1);
+  color: var(--text-primary);
 }
 @media (prefers-reduced-motion: no-preference) {
   #mobile-menu[open] {
@@ -1415,6 +1417,31 @@ html.menu-open {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .sidebar-dashboard .sidebar-toggle::before,
+  .sidebar-dashboard .equipment-sidebar nav a.activeLink::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: url("/images/chevron.svg") center/contain no-repeat;
+    mask: url("/images/chevron.svg") center/contain no-repeat;
+  }
+  .sidebar-dashboard .equipment-sidebar nav a.activeLink {
+    position: relative;
+  }
+  .sidebar-dashboard .equipment-sidebar nav a.activeLink::after {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    color: var(--nav-chevron);
+    -webkit-transform: translateY(-50%) rotate(180deg);
+    transform: translateY(-50%) rotate(180deg);
+  }
+  .sidebar-dashboard:not(.sidebar-collapsed) .activeLink .nav-label {
+    margin-right: 40px;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
   .sidebar-dashboard.sidebar-collapsed {
     --sidebar-width: 100px;
   }
@@ -1427,9 +1454,12 @@ html.menu-open {
   .sidebar-dashboard.sidebar-collapsed .nav-initial {
     margin-left: 19.5px;
   }
-  .sidebar-dashboard.sidebar-collapsed .nav-label {
+  .sidebar-dashboard.sidebar-collapsed .nav-label,
+  .sidebar-dashboard.sidebar-collapsed .equipment-sidebar nav a.activeLink::after {
     opacity: 0;
     visibility: hidden;
+  }
+  .sidebar-dashboard.sidebar-collapsed .nav-label {
     -webkit-transform: translateX(-6px);
     transform: translateX(-6px);
   }
@@ -1440,7 +1470,7 @@ html.menu-open {
   .sidebar-dashboard.sidebar-collapsed .brand-short {
     display: inline;
   }
-  .sidebar-dashboard.sidebar-collapsed .sidebar-toggle svg {
+  .sidebar-dashboard.sidebar-collapsed .sidebar-toggle::before {
     -webkit-transform: rotate(180deg);
     transform: rotate(180deg);
   }
@@ -1458,21 +1488,23 @@ html.menu-open {
     -webkit-transition: margin-left 300ms ease-out;
     transition: margin-left 300ms ease-out;
   }
-  .sidebar-dashboard .nav-label {
+  .sidebar-dashboard .nav-label,
+  .sidebar-dashboard .equipment-sidebar nav a.activeLink::after {
     -webkit-transition: opacity 200ms ease-out 100ms, -webkit-transform 200ms ease-out 100ms, visibility 0s;
     -webkit-transition: opacity 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
     transition: opacity 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
     transition: opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s;
     transition: opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
   }
-  .sidebar-dashboard.sidebar-collapsed .nav-label {
+  .sidebar-dashboard.sidebar-collapsed .nav-label,
+  .sidebar-dashboard.sidebar-collapsed .equipment-sidebar nav a.activeLink::after {
     -webkit-transition: opacity 150ms ease-out, -webkit-transform 150ms ease-out, visibility 0s 150ms;
     -webkit-transition: opacity 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
     transition: opacity 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
     transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms;
     transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
   }
-  .sidebar-dashboard .sidebar-toggle svg {
+  .sidebar-dashboard .sidebar-toggle::before {
     -webkit-transition: -webkit-transform 300ms ease-out;
     transition: -webkit-transform 300ms ease-out;
     transition: transform 300ms ease-out;

@@ -163,7 +163,7 @@ html.menu-open
         stroke-width 3
 
 :root[data-theme='light'] #mobile-menu .menu-close
-    color unquote('rgba(0, 0, 0, 1)')
+    color var(--text-primary)
 
 @keyframes mobile-menu-open
     from
@@ -216,6 +216,29 @@ html.menu-open
             overflow hidden
             text-overflow ellipsis
 
+        .sidebar-toggle::before, .equipment-sidebar nav a.activeLink::after
+            content ''
+            width 20px
+            height 20px
+            background-color currentColor
+            -webkit-mask url('/images/chevron.svg') center / contain no-repeat
+            mask url('/images/chevron.svg') center / contain no-repeat
+
+        .equipment-sidebar nav a.activeLink
+            position relative
+
+            &::after
+                position absolute
+                top 50%
+                right 10px
+                color var(--nav-chevron)
+                transform translateY(-50%) rotate(180deg)
+
+        &:not(.sidebar-collapsed) .activeLink .nav-label
+            margin-right 40px
+            white-space normal
+            overflow-wrap normal
+
         &.sidebar-collapsed
             --sidebar-width: 100px
 
@@ -229,9 +252,11 @@ html.menu-open
                 // Centre the badge in the 100px rail, allowing for padding and border.
                 margin-left 19.5px
 
-            .nav-label
+            .nav-label, .equipment-sidebar nav a.activeLink::after
                 opacity 0
                 visibility hidden
+
+            .nav-label
                 transform translateX(-6px)
 
             .equipment-sidebar > .theme-picker, .brand-full
@@ -240,7 +265,7 @@ html.menu-open
             .brand-short
                 display inline
 
-            .sidebar-toggle svg
+            .sidebar-toggle::before
                 transform rotate(180deg)
 
 @media screen and (min-width: tablet-start) and (prefers-reduced-motion: no-preference)
@@ -253,11 +278,11 @@ html.menu-open
         .nav-initial
             transition margin-left 300ms ease-out
 
-        .nav-label
+        .nav-label, .equipment-sidebar nav a.activeLink::after
             transition opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s
 
-        &.sidebar-collapsed .nav-label
+        &.sidebar-collapsed .nav-label, &.sidebar-collapsed .equipment-sidebar nav a.activeLink::after
             transition opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms
 
-        .sidebar-toggle svg
+        .sidebar-toggle::before
             transition transform 300ms ease-out
