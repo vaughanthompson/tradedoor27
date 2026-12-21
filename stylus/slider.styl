@@ -1,0 +1,100 @@
+// Load Splide core before styles.css on pages with sliders.
+.hero-slider .test-banner
+    border-radius radius-lg
+    height auto
+    min-height 70vh
+    padding-block spacing-lg
+
+.hero-slider .splide__slide:nth-child(2)
+    --bg-position: left center
+
+.hero-slider .splide__slide:nth-child(3)
+    --bg-position: right center
+
+.teaser-slider
+    --teaser-gap: teaser-gap
+
+    // Leave room for the existing hover lift inside the clipped track.
+    .splide__track
+        padding-block 10px
+
+    .splide__slide .test-banner.teaser
+        height 100%
+        --bg-position: center
+
+    .splide__slide:nth-child(3n+1) .test-banner.teaser
+        --bg-position: left center
+
+    .splide__slide:nth-child(3n) .test-banner.teaser
+        --bg-position: right center
+
+.slider-controls
+    display flex
+    align-items center
+    justify-content center
+    gap spacing-sm
+    margin-top spacing-md
+
+    .splide__arrows
+        display contents
+
+    .splide__arrow, .splide__pagination__page
+        display grid
+        place-items center
+        height 44px
+        padding 0
+        border 0
+        background transparent
+        color var(--text-primary)
+        cursor pointer
+
+        &:focus-visible
+            outline 2px solid var(--accent)
+
+    .splide__arrow
+        width 44px
+        border-radius 50%
+        border 1px solid var(--border-primary)
+
+        svg
+            width 16px
+            height 16px
+            fill currentColor
+
+        &:hover
+            color var(--accent)
+            border-color currentColor
+
+    .splide__arrow--prev svg
+        transform rotate(180deg)
+
+    .splide__arrow--next
+        order 1
+
+    .splide__pagination
+        padding 0
+
+    .splide__pagination__page
+        width 28px
+
+        &::before
+            content ''
+            width 8px
+            height 8px
+            border-radius 8px
+            background-color var(--text-muted)
+
+        &.is-active::before
+            width 22px
+            background-color var(--accent)
+
+// Keep the links accessible if the script fails to load.
+.splide:not(.is-initialized)
+    visibility visible
+
+    .splide__list
+        display grid
+        gap teaser-gap
+
+    .slider-controls
+        display none

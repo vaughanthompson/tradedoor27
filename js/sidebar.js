@@ -27,9 +27,24 @@
         if (event.persisted) restoreState();
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('includes-ready', () => {
         toggle = dashboard.querySelector('.sidebar-toggle');
+        if (!toggle) return;
         restoreState();
+
+        const links = dashboard.querySelectorAll('#equipment-links a[href]');
+        function updateActiveLink() {
+            const hash = location.hash || '#' + dashboard.id;
+            links.forEach(link => {
+                const active = link.pathname === location.pathname && link.hash === hash;
+                link.classList.toggle('activeLink', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+        updateActiveLink();
+        window.addEventListener('hashchange', updateActiveLink);
+
         toggle.addEventListener('click', () => {
             const collapsed = !dashboard.classList.contains('sidebar-collapsed');
             applyState(collapsed);

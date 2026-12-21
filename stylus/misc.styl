@@ -15,9 +15,7 @@
         opacity var(--grain-opacity)
 
 .tint
-    padding 10vw 5vw
-
-    for alpha in 5..20
+    for alpha in 5..50
         &.tint-{alpha},
         :root:not([data-theme='light']) &.tint-dark-{alpha},
         :root[data-theme='light'] &.tint-light-{alpha}
@@ -32,7 +30,6 @@ for percent in range(10, 90, 5)
 .theme-picker
     display flex
     padding 4px
-    font-size 14px
     color var(--text-primary)
     background-color var(--bg-surface)
     border 1px solid var(--border-nav)

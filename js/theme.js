@@ -59,18 +59,16 @@
         else applyTheme();
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', applyTheme);
+    document.addEventListener('includes-ready', renderTheme);
+    document.addEventListener('change', event => {
+        if (!event.target.matches('[data-theme-picker] input[name="theme"]')) return;
+        preference = event.target.value;
         applyTheme();
-        const picker = document.querySelector('[data-theme-picker]');
-        if (!picker) return;
-        picker.addEventListener('change', event => {
-            preference = event.target.value;
-            applyTheme();
-            try {
-                localStorage.setItem(key, preference);
-            } catch {
-                // Keep the selected theme for this page.
-            }
-        });
+        try {
+            localStorage.setItem(key, preference);
+        } catch {
+            // Keep the selected theme for this page.
+        }
     });
 })();

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-fullscreen">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Component playground — Typography, buttons and more | TradeDoor 27</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <nav class="site-nav bg-host" aria-label="Appearance settings">
+        <div class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
+            <label title="System">
+                <input type="radio" name="theme" value="system" aria-label="System" checked>
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#system"></use></svg></span>
+            </label>
+
+            <label title="Light">
+                <input type="radio" name="theme" value="light" aria-label="Light">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#light"></use></svg></span>
+            </label>
+
+            <label title="Dark">
+                <input type="radio" name="theme" value="dark" aria-label="Dark">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#dark"></use></svg></span>
+            </label>
+        </div>
+
+        <div class="background-layer" aria-hidden="true">
+            <div class="grain-bg"></div>
+            <div class="tint tint-dark-10 tint-light-10"></div>
+        </div>
+    </nav>
+
+    <main class="section-container">
+        <article class="inset-content prose">
+            <h1 class="font-s">Excavator selection guide</h1>
+            <h2>Earthworks on compact sites</h2>
+
+            <h3 id="machine-size">Choosing a machine size</h3>
+            <h4>Compact excavators</h4>
+            <h5>Track width and tail swing</h5>
+            <h6 class="op-45">Example site dimensions</h6>
+
+            <p>A compact excavator may fit through a gate but have little room to turn
+                beside a retaining wall. Track width tells you how wide the undercarriage is.
+                Tail swing describes how far the rear of the machine sweeps as the cab rotates.</p>
+
+            <p>For a site with a <strong>1.5 m access gate</strong>, compare the overall
+                transport width of each model with the clear opening between the posts.</p>
+
+            <h3 id="attachments">Excavator attachments</h3>
+            <ul>
+                <li>Trenching bucket for narrow service trenches</li>
+                <li>Wide grading bucket for shaping banks and levelling soil</li>
+                <li>Hydraulic breaker for breaking up concrete</li>
+            </ul>
+
+            <h3 id="comparison">How to compare excavators</h3>
+            <ol>
+                <li>Compare operating weights and overall widths across your shortlist.</li>
+                <li>Check the working range diagram for reach at the required digging depth.</li>
+                <li>Compare hydraulic flow and pressure requirements for each attachment.</li>
+            </ol>
+        </article>
+
+        <div class="inset-content cta-samples" role="group" aria-label="CTA button examples">
+            <button type="button" class="ctaButton">Login</button>
+            <button type="button" class="ctaButton uppercase">Login</button>
+            <button type="button" class="ctaButton uppercase">Add</button>
+            <button type="button" class="ctaButton">Add</button>
+        </div>
+
+        <div class="inset-content cta-samples" role="group" aria-label="Glass CTA button examples">
+            <button type="button" class="ctaButton ctaButton--glass">Login</button>
+            <button type="button" class="ctaButton ctaButton--glass uppercase">Login</button>
+            <button type="button" class="ctaButton ctaButton--glass uppercase">Add</button>
+            <button type="button" class="ctaButton ctaButton--glass">Add</button>
+        </div>
+
+        <div class="inset-content cta-samples" role="group" aria-label="Bright glass CTA button examples">
+            <button type="button" class="ctaButton ctaButton--glass-bright">Login</button>
+            <button type="button" class="ctaButton ctaButton--glass-bright uppercase">Login</button>
+            <button type="button" class="ctaButton ctaButton--glass-bright uppercase">Add</button>
+            <button type="button" class="ctaButton ctaButton--glass-bright">Add</button>
+        </div>
+
+        <section class="settings-row" id="personal-information">
+            <header>
+                <h2 id="personal-title">Personal Information</h2>
+                <p id="personal-help">Use a permanent address where you can receive mail.</p>
+            </header>
+
+            <form class="settings-form" method="dialog" aria-labelledby="personal-title" aria-describedby="personal-help">
+                <div class="form-fields">
+                    <label class="field span-3">First name
+                        <input type="text" name="given-name" autocomplete="given-name">
+                    </label>
+                    <label class="field span-3">Last name
+                        <input type="text" name="family-name" autocomplete="family-name">
+                    </label>
+                    <label class="field span-4">Email address
+                        <input type="email" name="email" autocomplete="email">
+                    </label>
+                    <label class="field span-3">Country
+                        <select name="country" autocomplete="country-name">
+                            <option>United States</option>
+                            <option>New Zealand</option>
+                            <option>Australia</option>
+                            <option>Canada</option>
+                            <option>United Kingdom</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label class="field span-6">Street address
+                        <input type="text" name="address-line1" autocomplete="address-line1">
+                    </label>
+                    <label class="field span-2">City
+                        <input type="text" name="address-level2" autocomplete="address-level2">
+                    </label>
+                    <label class="field span-2">State / Province
+                        <input type="text" name="address-level1" autocomplete="address-level1">
+                    </label>
+                    <label class="field span-2">ZIP / Postal code
+                        <input type="text" name="postal-code" autocomplete="postal-code">
+                    </label>
+                    <label class="field span-6">Additional notes (optional)
+                        <textarea name="notes" rows="4"></textarea>
+                    </label>
+                </div>
+                <footer class="form-actions">
+                    <output aria-live="polite"></output>
+                    <button type="reset">Cancel</button>
+                    <button type="submit" class="ctaButton">Save</button>
+                </footer>
+            </form>
+        </section>
+
+        <section class="settings-row" id="notifications">
+            <header>
+                <h2 id="notifications-title">Notifications</h2>
+                <p id="notifications-help">We’ll always let you know about important changes. Choose which other updates you’d like to receive.</p>
+            </header>
+
+            <form class="settings-form" method="dialog" aria-labelledby="notifications-title" aria-describedby="notifications-help">
+                <div class="form-fields">
+                    <fieldset>
+                        <legend>By email</legend>
+                        <label class="choice">
+                            <input type="checkbox" name="comments" checked>
+                            <span>Comments<small>When someone comments on your posting.</small></span>
+                        </label>
+                        <label class="choice">
+                            <input type="checkbox" name="candidates">
+                            <span>Candidates<small>When a candidate applies for a job.</small></span>
+                        </label>
+                        <label class="choice">
+                            <input type="checkbox" name="offers">
+                            <span>Offers<small>When a candidate accepts or declines an offer.</small></span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Push notifications</legend>
+                        <p>Choose which updates to receive on your mobile phone.</p>
+                        <label class="choice"><input type="radio" name="push" value="all" checked>Everything</label>
+                        <label class="choice"><input type="radio" name="push" value="email">Same as email</label>
+                        <label class="choice"><input type="radio" name="push" value="none">No push notifications</label>
+                    </fieldset>
+                </div>
+                <footer class="form-actions">
+                    <output aria-live="polite"></output>
+                    <button type="reset">Cancel</button>
+                    <button type="submit" class="ctaButton">Save</button>
+                </footer>
+            </form>
+        </section>
+    </main>
+
+    <div class="background-layer scroll op-100" aria-hidden="true">
+        <div class="grain-bg"></div>
+        <div class="tint tint-dark-10 tint-light-10"></div>
+    </div>
+
+    <script src="/js/playground-forms.js"></script>
+</body>
+</html>

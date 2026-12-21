@@ -9,16 +9,6 @@ hide-at-breakpoint()
         width auto
         margin section-inset section-inset 0
 
-    .test-banner .banner-copy
-        justify-self center
-        text-align center
-
-        h1, p
-            margin-inline auto
-
-    .teaser-section .teaser-intro
-        max-width none
-
     .teaser-grid
         grid-template-columns 1fr
 
@@ -56,8 +46,6 @@ hide-at-breakpoint()
 
 @media screen and (max-width: 540px)
     .sidebar-dashboard
-        .equipment-sidebar
-            font-size 0.8125rem
 
         .site-nav
             padding spacing-sm
@@ -84,15 +72,13 @@ html.menu-open
             display flex
             align-items center
             justify-content space-between
-            height 64px
+            height dashboard-header-height
             box-sizing border-box
             padding-inline spacing-md
             border-bottom 1px solid var(--border-nav)
-            font-size 1.125rem
 
         .mobile-bar a
             color var(--text-primary)
-            text-decoration none
 
         .menu-toggle, .menu-close
             display grid
@@ -128,12 +114,10 @@ html.menu-open
             width 100%
             min-height 100%
             border 0
-            font-size 1.125rem
             padding-bottom unquote('max(16px, env(safe-area-inset-bottom))')
 
         .nav-search
             height 44px
-            font-size 1rem
 
         .nav-initial
             display none
@@ -191,7 +175,18 @@ html.menu-open
 
         .sidebar-header
             justify-content space-between
-            white-space nowrap
+
+        .brand
+            position relative
+            min-height (brand-mark-width * 100 / 120)
+
+        .brand-short
+            display block
+            position absolute
+            left 0
+            top 50%
+            transform translateY(-50%)
+            opacity 0
 
         .sidebar-toggle
             display grid
@@ -212,10 +207,7 @@ html.menu-open
 
         .nav-label
             min-width 0
-            font-size 1.0625rem
-            white-space nowrap
             overflow hidden
-            text-overflow ellipsis
 
         .sidebar-toggle::before, .equipment-sidebar nav a.activeLink::after
             content ''
@@ -244,15 +236,11 @@ html.menu-open
         &.sidebar-collapsed
             --sidebar-width: 100px
 
-            .equipment-sidebar
-                --sidebar-inset: 12px
-
             .sidebar-header
-                font-size 1rem
+                padding-inline 12px
 
-            .nav-initial
-                // Centre the badge in the 100px rail, allowing for padding and border.
-                margin-left 19.5px
+            .equipment-sidebar > nav
+                margin-right unquote('calc(12px - var(--sidebar-inset))')
 
             .nav-label, .equipment-sidebar nav a.activeLink::after
                 opacity 0
@@ -261,11 +249,18 @@ html.menu-open
             .nav-label
                 transform translateX(-6px)
 
-            .equipment-sidebar > .theme-picker, .brand-full
+            .equipment-sidebar > .theme-picker
                 display none
 
+            .brand
+                width brand-mark-width
+                max-width none
+
+            .brand-full
+                opacity 0
+
             .brand-short
-                display inline
+                opacity 1
 
             .sidebar-toggle::before
                 transform rotate(180deg)
@@ -274,11 +269,22 @@ html.menu-open
     .sidebar-dashboard
         transition padding-left 300ms ease-out
 
-        .equipment-sidebar
-            transition width 300ms ease-out, padding-inline 300ms ease-out
+        > .site-nav
+            transition left 300ms ease-out
 
-        .nav-initial
-            transition margin-left 300ms ease-out
+        .equipment-sidebar
+            transition width 300ms ease-out
+
+        .brand-full, .brand-short
+            transition opacity 160ms ease-out 140ms
+
+        &.sidebar-collapsed
+            // Keep the wordmark at full size until the crossfade finishes.
+            .brand
+                transition width 0s 120ms
+
+            .brand-full, .brand-short
+                transition opacity 120ms ease-out
 
         .nav-label, .equipment-sidebar nav a.activeLink::after
             // Reveal once the rail has nearly reached its expanded width.

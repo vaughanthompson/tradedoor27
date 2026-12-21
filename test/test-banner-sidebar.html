@@ -4,162 +4,125 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Equipment sidebar | TradeDoor 27</title>
+
     <script src="/js/theme.js"></script>
-    <script defer src="/js/mobile-nav.js"></script>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
+
 <body id="overview" class="banner-demo sidebar-dashboard">
     <script src="/js/sidebar.js"></script>
-    <div class="background-layer" aria-hidden="true">
-        <div class="grain-bg"></div>
-        <div class="tint tint-dark-10 tint-light-5"></div>
-    </div>
-    <nav class="mobile-bar" aria-label="Mobile navigation">
-        <a class="font-s fw-800 uppercase" href="#overview">TradeDoor 27</a>
-        <button type="button" class="menu-toggle" aria-label="Open menu"
-                aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog">
-            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M2 5h20M2 12h20M2 19h20"/>
-            </svg>
-        </button>
-    </nav>
-    <dialog id="mobile-menu" aria-label="Main navigation"></dialog>
-    <aside class="equipment-sidebar">
-        <header class="sidebar-header">
-            <a class="font-s fw-800 uppercase" href="#overview" aria-label="TradeDoor 27">
-                <span class="brand-full">TradeDoor 27</span><span class="brand-short">TD</span>
-            </a>
-            <button type="button" class="sidebar-toggle" aria-label="Collapse sidebar"
-                    aria-expanded="true" aria-controls="equipment-links sidebar-appearance"></button>
-            <button type="button" class="menu-close" aria-label="Close menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 4l16 16M20 4L4 20"/>
-                </svg>
-            </button>
-        </header>
-        <nav id="equipment-links" aria-label="Equipment guide">
-            <a class="activeLink" href="#overview" aria-current="page" title="Home / My Dashboard"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">H</span><span class="nav-label">Home / Dashboard</span></a>
-            <a href="#equipment" aria-label="Excavators" title="Excavators"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">E</span><span class="nav-label">Excavators</span></a>
-            <a href="/test/test-dark-mode-fullscreen.html#machine-size" aria-label="Machine size" title="Machine size"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">M</span><span class="nav-label">Machine size</span></a>
-            <a href="/test/test-dark-mode-fullscreen.html#attachments" aria-label="Attachments" title="Attachments"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">A</span><span class="nav-label">Attachments</span></a>
-            <a href="/test/test-dark-mode-fullscreen.html#comparison" aria-label="Compare models" title="Compare models"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">C</span><span class="nav-label">Compare models</span></a>
-        </nav>
-        <div id="sidebar-appearance" class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
-            <label title="System">
-                <input type="radio" name="theme" value="system" aria-label="System" checked>
-                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#system"></use></svg></span>
-            </label>
-            <label title="Light">
-                <input type="radio" name="theme" value="light" aria-label="Light">
-                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#light"></use></svg></span>
-            </label>
-            <label title="Dark">
-                <input type="radio" name="theme" value="dark" aria-label="Dark">
-                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#dark"></use></svg></span>
-            </label>
-        </div>
-    </aside>
-    <nav class="site-nav" aria-label="Parts and equipment">
-        <label class="nav-search">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="10" cy="10" r="7"></circle>
-                <path d="M15 15l6 6"></path>
-            </svg>
-            <input type="search" name="q" aria-label="Search parts and equipment"
-                   placeholder="Search for a part name or number, model name or other keyword">
-            <span class="search-underline op-dark-50 op-light-10" aria-hidden="true"></span>
-        </label>
-    </nav>
+
+    <template data-include="mobile-nav"></template>
+
+    <template data-include="sidebar"></template>
+
+    <template data-include="top-nav"></template>
+
     <main>
-        <a class="test-banner bg-host" href="/test/test-dark-mode-fullscreen.html">
+        <a class="test-banner bg-host" href="/test/test-component-playground.html">
+            <div class="banner-copy">
+                <h1 class="font-s uppercase text-balance">Used Earthmoving equipment deals that'll move you!</h1>
+                <p>Compare excavator sizes, working ranges and attachments for your next earthworks project.</p>
+                <span>Explore the excavator guide <span aria-hidden="true">→</span></span>
+            </div>
+
             <div class="background-layer op-50" aria-hidden="true">
                 <picture class="op-70">
                     <source media="(min-width: 1801px)"
-                            data-light="/images/bg-light-xl.webp"
-                            data-dark="/images/bg-dark-xl.webp">
+                            data-light="/images/banners/test/bg-light-xl.webp"
+                            data-dark="/images/banners/test/bg-dark-xl.webp">
                     <source media="(min-width: 1200px)"
-                            data-light="/images/bg-light-l.webp"
-                            data-dark="/images/bg-dark-l.webp">
+                            data-light="/images/banners/test/bg-light-l.webp"
+                            data-dark="/images/banners/test/bg-dark-l.webp">
                     <source media="(min-width: 768px)"
-                            data-light="/images/bg-light-t.webp"
-                            data-dark="/images/bg-dark-t.webp">
+                            data-light="/images/banners/test/bg-light-t.webp"
+                            data-dark="/images/banners/test/bg-dark-t.webp">
                     <img
-                         data-light="/images/bg-light-m.webp"
-                         data-dark="/images/bg-dark-m.webp" alt="">
+                         data-light="/images/banners/test/bg-light-m.webp"
+                         data-dark="/images/banners/test/bg-dark-m.webp" alt="">
                 </picture>
                 <div class="grain-bg"></div>
                 <div class="tint tint-dark-10 tint-light-10"></div>
             </div>
-            <div class="banner-copy">
-                <h1 class="font-s uppercase">Earthmoving equipment deals</h1>
-                <p>Compare excavator sizes, working ranges and attachments for your next earthworks project.</p>
-                <span>Explore the excavator guide <span aria-hidden="true">→</span></span>
-            </div>
         </a>
 
         <section id="equipment" class="teaser-section" aria-labelledby="teaser-heading">
-            <header class="teaser-intro text-balance">
-                <h3 id="teaser-heading">Which excavator fits your site?</h3>
-                <p>Start with the narrowest access point, then check the digging depth and reach your job requires.</p>
+            <header class="inset-content text-balance">
+
+                <h3 id="teaser-heading">Hi Scott, check this out...</h3>
+                <p>Featured Rewards, TDX Deals and TradeDoor Exclusives.</p>
             </header>
+
             <div class="teaser-grid">
-                <a class="test-banner teaser bg-host" href="/test/test-dark-mode-fullscreen.html#machine-size">
-                    <div class="background-layer op-50" aria-hidden="true">
-                        <picture class="op-70">
-                            <source media="(min-width: 768px)"
-                                    data-light="/images/bg-light-t.webp"
-                                    data-dark="/images/bg-dark-t.webp">
-                            <img
-                                 data-light="/images/bg-light-m.webp"
-                                 data-dark="/images/bg-dark-m.webp" alt="">
-                        </picture>
-                        <div class="grain-bg"></div>
-                        <div class="tint tint-dark-5 tint-light-5"></div>
-                    </div>
+                <a class="test-banner teaser bg-host" href="/test/test-component-playground.html#machine-size">
                     <div class="banner-copy">
                         <h3>Machine size <span aria-hidden="true">→</span></h3>
                         <p>Compare track width and tail swing for tight sites.</p>
                     </div>
-                </a>
-                <a class="test-banner teaser bg-host" href="/test/test-dark-mode-fullscreen.html#attachments">
+
                     <div class="background-layer op-50" aria-hidden="true">
                         <picture class="op-70">
                             <source media="(min-width: 768px)"
-                                    data-light="/images/bg-light-t.webp"
-                                    data-dark="/images/bg-dark-t.webp">
+                                    data-light="/images/banners/test/bg-light-t.webp"
+                                    data-dark="/images/banners/test/bg-dark-t.webp">
                             <img
-                                 data-light="/images/bg-light-m.webp"
-                                 data-dark="/images/bg-dark-m.webp" alt="">
+                                 data-light="/images/banners/test/bg-light-m.webp"
+                                 data-dark="/images/banners/test/bg-dark-m.webp" alt="">
                         </picture>
                         <div class="grain-bg"></div>
-                        <div class="tint tint-dark-10 tint-light-10"></div>
+                        <div class="tint tint-dark-5 tint-light-20"></div>
                     </div>
+                </a>
+
+                <a class="test-banner teaser bg-host" href="/test/test-component-playground.html#attachments">
                     <div class="banner-copy">
                         <h3>Attachments <span aria-hidden="true">→</span></h3>
                         <p>Match buckets and breakers to the work.</p>
                     </div>
-                </a>
-                <a class="test-banner teaser bg-host" href="/test/test-dark-mode-fullscreen.html#comparison">
+
                     <div class="background-layer op-50" aria-hidden="true">
                         <picture class="op-70">
                             <source media="(min-width: 768px)"
-                                    data-light="/images/bg-light-t.webp"
-                                    data-dark="/images/bg-dark-t.webp">
+                                    data-light="/images/banners/test/bg-light-t.webp"
+                                    data-dark="/images/banners/test/bg-dark-t.webp">
                             <img
-                                 data-light="/images/bg-light-m.webp"
-                                 data-dark="/images/bg-dark-m.webp" alt="">
+                                 data-light="/images/banners/test/bg-light-m.webp"
+                                 data-dark="/images/banners/test/bg-dark-m.webp" alt="">
                         </picture>
                         <div class="grain-bg"></div>
-                        <div class="tint tint-dark-15 tint-light-15"></div>
+                        <div class="tint tint-dark-10 tint-light-10"></div>
                     </div>
+                </a>
+
+                <a class="test-banner teaser bg-host" href="/test/test-component-playground.html#comparison">
                     <div class="banner-copy">
                         <h3>Compare models <span aria-hidden="true">→</span></h3>
                         <p>Check digging depth, reach and operating weight.</p>
+                    </div>
+
+                    <div class="background-layer op-50" aria-hidden="true">
+                        <picture class="op-70">
+                            <source media="(min-width: 768px)"
+                                    data-light="/images/banners/test/bg-light-t.webp"
+                                    data-dark="/images/banners/test/bg-dark-t.webp">
+                            <img
+                                 data-light="/images/banners/test/bg-light-m.webp"
+                                 data-dark="/images/banners/test/bg-dark-m.webp" alt="">
+                        </picture>
+                        <div class="grain-bg"></div>
+                        <div class="tint tint-dark-15 tint-light-15"></div>
                     </div>
                 </a>
             </div>
         </section>
     </main>
+
+    <div class="background-layer" aria-hidden="true">
+        <div class="grain-bg"></div>
+        <div class="tint tint-dark-10 tint-light-5"></div>
+    </div>
+
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/includes.js"></script>
 </body>
 </html>

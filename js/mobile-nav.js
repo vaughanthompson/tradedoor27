@@ -1,9 +1,11 @@
-(() => {
+document.addEventListener('includes-ready', () => {
     const menu = document.getElementById('mobile-menu');
     const toggle = document.querySelector('.menu-toggle');
     const close = document.querySelector('.menu-close');
     const sidebar = document.querySelector('.equipment-sidebar');
     const search = document.querySelector('.nav-search');
+    if (!menu || !toggle || !close || !sidebar || !search) return;
+
     const desktopNav = search.parentElement;
     const mobile = window.matchMedia('(max-width: 767.98px)');
 
@@ -41,4 +43,4 @@
         if (!mobile.matches) dismiss();
     });
     window.addEventListener('pagehide', dismiss);
-})();
+});

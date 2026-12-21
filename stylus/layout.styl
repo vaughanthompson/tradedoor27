@@ -1,5 +1,7 @@
 // layout.styl
 
+
+
 .site-nav
     display flex
     justify-content flex-end
@@ -24,6 +26,8 @@
     > picture, > img, > .grain-bg, > .tint
         position absolute
         inset 0
+
+    > picture, > img, > .grain-bg
         padding 0
 
     > img, > picture > img
@@ -35,17 +39,6 @@
 
 body > .background-layer:not(.scroll)
     position fixed
-
-.dark-fullscreen main
-    padding unquote('max(80px, 10vw)') 5vw 10vw
-
-.type-sample
-    max-width 68ch
-    margin-inline auto
-    overflow-wrap anywhere
-
-    p, li
-        line-height 1.6
 
 .swatches
     display grid
@@ -61,6 +54,9 @@ body > .background-layer:not(.scroll)
     &, .grain-bg
         display grid
 
+    .tint
+        padding 10vw 5vw
+
     for tone in extreme primary secondary surface
         &.swatch-{tone}
             background-color unquote('var(--bg-' + tone + ')')
@@ -73,72 +69,50 @@ body > .background-layer:not(.scroll)
     align-items center
     box-sizing border-box
     width 100%
-    height 90vh
+    height 80vh
     padding 0 7vw
     color var(--text-primary)
-    text-decoration none
 
     &:focus-visible
         outline 3px solid var(--accent)
         outline-offset -4px
 
-    .banner-copy
-        width 100%
-        min-width 0
-        line-height 1.5
 
-        h1, h3
-            overflow-wrap normal
-            word-break normal
-            hyphens none
-            text-wrap balance
+.inset-content
+    max-width 75ch
+    margin-inline auto
+    overflow-wrap anywhere
 
-        h1
-            margin-top 0
-            max-width 11em
-            font-size unquote('min(9.5cqw, 4.5rem)')
-
-        h3
-            font-size unquote('min(10cqw, 2.625rem)')
-
-        p
-            max-width 44ch
-
-        > span
-            font-weight 700
-            text-decoration underline
-            text-decoration-color transparent
-
-    &:hover .banner-copy > span
-        text-decoration-color currentColor
-
-.teaser-section
+.section-container, .teaser-section
     box-sizing border-box
     width 100%
     max-width 1500px
     margin-inline auto
     padding unquote('clamp(3rem, 6vw, 6rem)') 0
 
-    .teaser-intro
+.teaser-section
+    > header.inset-content
+        max-width none
+        margin-block 0 unquote('clamp(2rem, 4vw, 4rem)')
+
+@media screen and (min-width: tablet-start)
+    .teaser-section > header.inset-content
         max-width 60vw
-        margin 0 auto unquote('clamp(2rem, 4vw, 4rem)')
-        text-align center
-
-        h2, h3
-            margin-top 0
-
-        p
-            margin 0
-            line-height 1.5
 
 @media screen and (max-width: 1499.98px)
-    .teaser-section
+    .section-container, .teaser-section
         padding-inline section-inset
+
+.hero-row
+    padding-block teaser-gap 0
+
+    > .test-banner
+        border-radius radius-lg
 
 .teaser-grid
     display grid
     grid-template-columns repeat(3, minmax(0, 1fr))
-    gap unquote('clamp(1rem, 2vw, 2rem)')
+    gap teaser-gap
 
 .test-banner.teaser
     height auto
@@ -147,8 +121,6 @@ body > .background-layer:not(.scroll)
     padding-bottom unquote('clamp(1.5rem, 2.5vw + 0.5rem, 3rem)')
     border-radius radius-lg
     align-items end
-    overflow-wrap anywhere
-    text-wrap balance
 
     &:first-child
         --bg-position: left center
@@ -156,29 +128,68 @@ body > .background-layer:not(.scroll)
     &:last-child
         --bg-position: right center
 
-    h3, p
-        margin 0
+// Shared sidebar and mobile branding
+.brand
+    display flex
+    align-items center
+    // Both SVGs use the same mark on a 100-unit-high canvas.
+    width (brand-mark-width * 857 / 120)
+    max-width unquote('calc(100% - 48px)')
+    min-width 0
 
-    p
-        margin-top spacing-sm
+.brand-full, .brand-full img
+    display block
+    width 100%
+    height auto
 
-    &:hover h3
-        //text-decoration underline
+.brand-full .brand-light,
+:root[data-theme='light'] body:not(.dark-header) .brand-dark
+    display none
+
+:root[data-theme='light'] body:not(.dark-header) .brand-light
+    display block
+
+.brand-short
+    width brand-mark-width
+    height auto
+
+// Keep the dashboard header dark independently of the page theme.
+.sidebar-dashboard.dark-header
+    .sidebar-header, > .site-nav, > .mobile-bar
+        background-color var(--bg-primary)
+        color var(--text-primary)
+
+@media screen and (min-width: tablet-start)
+    .sidebar-dashboard.dark-header .sidebar-header
+        border-right 1px solid var(--border-nav)
+        margin-right unquote('calc(-1 * var(--sidebar-inset) - 1px)')
+
+// Leave space for the fixed header when following links or tabbing to content.
+html:has(> body.sidebar-dashboard)
+    scroll-padding-top dashboard-header-height
 
 // Fixed sidebar banner demo
 .sidebar-dashboard
     > .background-layer
         background-image var(--bg-gradient)
 
+    > .site-nav, > .mobile-bar
+        position fixed
+        inset 0 0 auto 0
+        z-index 1
+        background-color var(--bg-primary)
+
     > .site-nav
-        background none
+        left var(--sidebar-width)
+        background-image none
         justify-content flex-start
 
     --sidebar-width: 25vw
     padding-left var(--sidebar-width)
-    overflow-wrap anywhere
     > main
-        padding unquote('clamp(0.625rem, 1.75vw, 1.75rem)')
+        --main-inset: unquote('clamp(0.625rem, 1.75vw, 1.75rem)')
+        padding var(--main-inset)
+        padding-top unquote('calc(%s + var(--main-inset))' % dashboard-header-height)
 
         > .test-banner
             height 67.5vh
@@ -197,7 +208,6 @@ body > .background-layer:not(.scroll)
     a
         display block
         color var(--text-primary)
-        text-decoration none
 
         &:hover, &:focus-visible
             color var(--accent)
@@ -218,14 +228,11 @@ body > .background-layer:not(.scroll)
         border-radius 50%
         background-color var(--text-primary)
         color var(--bg-primary)
-        font-size 18px
-        font-weight 700
-        line-height 1
 
 .sidebar-dashboard .site-nav,
 .sidebar-dashboard .sidebar-header
     box-sizing border-box
-    height 64px
+    height dashboard-header-height
     border-bottom 1px solid var(--border-nav)
 
 .sidebar-dashboard .sidebar-header
@@ -234,8 +241,6 @@ body > .background-layer:not(.scroll)
     flex-shrink 0
     margin-inline unquote('calc(-1 * var(--sidebar-inset))')
     padding-inline var(--sidebar-inset)
-    font-size unquote('clamp(0.5625rem, 1.5vw, 1.5rem)')
-    line-height 1.1
 
 .sidebar-dashboard .equipment-sidebar
     display flex
@@ -251,7 +256,6 @@ body > .background-layer:not(.scroll)
         align-self flex-start
         box-sizing border-box
         max-width 100%
-        text-align center
         background-color unquote('color-mix(in srgb, var(--text-primary) 6%, transparent)')
         -webkit-backdrop-filter blur(12px)
         backdrop-filter blur(12px)
@@ -265,3 +269,11 @@ body > .background-layer:not(.scroll)
 @media screen and (max-width: 1023.98px)
     .sidebar-dashboard .equipment-sidebar > .theme-picker
         flex-direction column
+
+// Button samples on the typography test page
+.cta-samples
+    display grid
+    grid-template-columns repeat(2, max-content)
+    justify-items center
+    gap spacing-md
+    margin-block spacing-lg 0

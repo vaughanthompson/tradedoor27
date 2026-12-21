@@ -1,5 +1,9 @@
 // typo.styl
 
+font-fallbacks = -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif
+font-secondary = 'TWK-Everett', font-fallbacks
+font-primary = 'Satoshi', font-fallbacks
+
 @font-face
     font-family 'Satoshi'
     src url('/fonts/satoshi/fonts/Satoshi-Variable.woff2') format('woff2')
@@ -39,6 +43,10 @@ for variant, weight in everett-weights
             font-style face-style
             font-weight weight
             font-display swap
+
+body
+    font-family font-primary
+    font-size 16px
 
 h1, h2, h3, h4, h5, h6
     margin-bottom 0.4em
@@ -102,3 +110,162 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
 
 .text-justify
     text-align justify
+
+// Forms and navigation
+.ctaButton
+    font-family font-primary
+    font-size 1.15rem
+    font-weight 700
+    line-height 1.1
+    text-decoration none
+
+.ctaButton--glass-bright
+    text-shadow 0 1px 2px rgba(10, 47, 31, 0.55)
+
+.nav-search input
+    font inherit
+
+.theme-picker
+    font-size 14px
+
+nav a.activeLink
+    &, .nav-label
+        font-weight 500 !important
+
+// Content and banners
+.prose
+    p, li
+        line-height 1.6
+
+.test-banner
+    text-decoration none
+
+    .banner-copy
+        width 100%
+        min-width 0
+        line-height 1.5
+
+        h1, h3
+            overflow-wrap normal
+            word-break normal
+            hyphens none
+            text-wrap balance
+
+        h1
+            margin-top 0
+            max-width 14em
+            font-size unquote('min(9.5cqw, 4.5rem)')
+
+        h3
+            font-size unquote('min(10cqw, 2.625rem)')
+
+        p
+            max-width 44ch
+
+        > span
+            font-weight 700
+            text-decoration underline
+            text-decoration-color transparent
+
+    &:hover .banner-copy > span
+        text-decoration-color currentColor
+
+.teaser-section > header.inset-content
+    text-align center
+
+    h2, h3
+        margin-top 0
+
+    p
+        margin 0
+        line-height 1.5
+
+.test-banner.teaser
+    overflow-wrap anywhere
+    text-wrap balance
+
+    h3, p
+        margin 0
+
+    p
+        margin-top spacing-sm
+
+// Dashboard
+.sidebar-dashboard
+    overflow-wrap anywhere
+
+    .sidebar-header
+        font-size unquote('clamp(0.5625rem, 1.5vw, 1.5rem)')
+        line-height 1.1
+
+    .equipment-sidebar > .theme-picker
+        text-align center
+
+.equipment-sidebar
+    a
+        text-decoration none
+
+    .nav-initial
+        font-size 18px
+        font-weight 700
+        line-height 1
+
+// Responsive typography
+@media screen and (max-width: 540px)
+    .sidebar-dashboard .equipment-sidebar
+        font-size 0.8125rem
+
+@media screen and (max-width: (tablet-start - 0.02px))
+    .test-banner .banner-copy
+        justify-self center
+        text-align center
+
+        h1, p
+            margin-inline auto
+
+    .sidebar-dashboard
+        .mobile-bar, .sidebar-header
+            font-size 1.125rem
+
+        .mobile-bar a
+            text-decoration none
+
+    #mobile-menu
+        .equipment-sidebar
+            font-size 1.125rem
+
+        .nav-search
+            font-size 1rem
+
+@media screen and (min-width: tablet-start)
+    .sidebar-dashboard
+        .sidebar-header
+            white-space nowrap
+
+        .nav-label
+            font-size 1.0625rem
+            white-space nowrap
+            text-overflow ellipsis
+
+        &.sidebar-collapsed .sidebar-header
+            font-size 1rem
+
+// Settings forms
+.settings-row
+    line-height 1.5
+
+    h2
+        margin 0
+        font-size 1.25rem
+        letter-spacing normal
+
+    label, legend, button
+        font-weight 700
+
+    input, select, textarea, small, button
+        font-family inherit
+        font-size 1rem
+        line-height 1.5
+
+    input, select, textarea, small
+        font-weight 400
