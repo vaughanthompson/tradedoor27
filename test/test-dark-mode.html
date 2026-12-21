@@ -15,9 +15,18 @@
             <div class="tint tint-dark-10 tint-light-10"></div>
         </div>
         <div class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
-            <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
-            <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-            <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+            <label title="System">
+                <input type="radio" name="theme" value="system" aria-label="System" checked>
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#system"></use></svg></span>
+            </label>
+            <label title="Light">
+                <input type="radio" name="theme" value="light" aria-label="Light">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#light"></use></svg></span>
+            </label>
+            <label title="Dark">
+                <input type="radio" name="theme" value="dark" aria-label="Dark">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#dark"></use></svg></span>
+            </label>
         </div>
     </nav>
     <div class="swatches">

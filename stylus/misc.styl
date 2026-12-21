@@ -36,7 +36,7 @@ for percent in range(10, 90, 5)
     color var(--text-primary)
     background-color var(--bg-surface)
     border 1px solid var(--border-nav)
-    border-radius radius-md
+    border-radius 999px
     box-shadow 0 4px 12px var(--shadow)
 
     input
@@ -46,11 +46,20 @@ for percent in range(10, 90, 5)
         clip-path inset(50%)
 
     span
-        display block
-        padding spacing-sm 12px
-        border-radius radius-sm
+        display grid
+        place-items center
+        width 36px
+        height 36px
+        border-radius 50%
         color var(--text-secondary)
         cursor pointer
+
+    svg
+        fill none
+        stroke currentColor
+        stroke-width 1.6
+        stroke-linecap round
+        stroke-linejoin round
 
     label:hover span
         color var(--text-primary)
@@ -62,3 +71,9 @@ for percent in range(10, 90, 5)
     input:focus-visible + span
         outline 2px solid var(--accent)
         outline-offset 2px
+
+@media (prefers-reduced-motion: no-preference)
+    .theme-picker span
+        transition-property color, background-color, opacity
+        transition-duration 300ms
+        transition-timing-function ease-out

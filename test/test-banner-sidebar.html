@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Equipment sidebar | TradeDoor 27</title>
     <script src="/js/theme.js"></script>
+    <script defer src="/js/mobile-nav.js"></script>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body id="overview" class="banner-demo sidebar-dashboard">
@@ -12,20 +13,53 @@
         <div class="grain-bg"></div>
         <div class="tint tint-dark-10 tint-light-5"></div>
     </div>
+    <nav class="mobile-bar" aria-label="Mobile navigation">
+        <a class="font-s fw-800 uppercase" href="#overview">TradeDoor 27</a>
+        <button type="button" class="menu-toggle" aria-label="Open menu"
+                aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog">
+            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 5h20M2 12h20M2 19h20"/>
+            </svg>
+        </button>
+    </nav>
+    <dialog id="mobile-menu" aria-label="Main navigation"></dialog>
     <aside class="equipment-sidebar">
         <header class="sidebar-header">
-            <a class="font-s fw-800 uppercase" href="#overview">TradeDoor 27</a>
+            <a class="font-s fw-800 uppercase" href="#overview" aria-label="TradeDoor 27">
+                <span class="brand-full">TradeDoor 27</span><span class="brand-short">TD</span>
+            </a>
+            <button type="button" class="sidebar-toggle" aria-label="Collapse sidebar"
+                    aria-expanded="true" aria-controls="equipment-links sidebar-appearance">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7"/>
+                </svg>
+            </button>
+            <button type="button" class="menu-close" aria-label="Close menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4l16 16M20 4L4 20"/>
+                </svg>
+            </button>
         </header>
-        <nav aria-label="Equipment guide">
+        <nav id="equipment-links" aria-label="Equipment guide">
             <a href="#equipment">Excavators</a>
             <a href="/test/test-dark-mode-fullscreen.html#machine-size">Machine size</a>
             <a href="/test/test-dark-mode-fullscreen.html#attachments">Attachments</a>
             <a href="/test/test-dark-mode-fullscreen.html#comparison">Compare models</a>
         </nav>
-        <div class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
-            <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
-            <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-            <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <div id="sidebar-appearance" class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
+            <label title="System">
+                <input type="radio" name="theme" value="system" aria-label="System" checked>
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#system"></use></svg></span>
+            </label>
+            <label title="Light">
+                <input type="radio" name="theme" value="light" aria-label="Light">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#light"></use></svg></span>
+            </label>
+            <label title="Dark">
+                <input type="radio" name="theme" value="dark" aria-label="Dark">
+                <span aria-hidden="true"><svg width="21" height="21"><use href="/images/theme-icons.svg#dark"></use></svg></span>
+            </label>
         </div>
     </aside>
     <nav class="site-nav" aria-label="Parts and equipment">
