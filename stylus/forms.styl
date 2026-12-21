@@ -1,0 +1,51 @@
+// forms.styl
+
+.nav-search
+    position relative
+    display flex
+    align-items center
+    gap spacing-sm
+    width 100%
+    max-width 40rem
+    min-width 0
+    box-sizing border-box
+    padding-inline spacing-sm
+    color var(--text-secondary)
+    cursor text
+
+    .search-underline
+        position absolute
+        inset auto 0 0
+        border-bottom input-border-width solid transparent
+        transition border-bottom-color input-transition ease-out
+        pointer-events none
+
+    &:focus-within
+        color var(--input-focus)
+
+        .search-underline
+            border-bottom-color var(--input-focus)
+
+    svg
+        flex-shrink 0
+
+    input
+        flex 1
+        min-width 0
+        height 100%
+        padding 0
+        border 0
+        background var(--input-background)
+        color var(--text-primary)
+        font inherit
+
+        &:focus
+            outline none
+
+        &::placeholder
+            transition opacity input-transition ease-out
+            color var(--input-placeholder)
+            opacity 1
+
+        &:focus::placeholder
+            opacity 0

@@ -18,11 +18,15 @@
     padding 10vw 5vw
 
     for alpha in 5..20
-        &.tint-{alpha}
+        &.tint-{alpha},
+        :root:not([data-theme='light']) &.tint-dark-{alpha},
+        :root[data-theme='light'] &.tint-light-{alpha}
             background-color unquote('rgba(var(--tint-rgb), ' + (alpha / 100) + ')')
 
 for percent in range(10, 90, 5)
-    .op-{percent}
+    .op-{percent},
+    :root:not([data-theme='light']) .op-dark-{percent},
+    :root[data-theme='light'] .op-light-{percent}
         opacity (percent / 100)
 
 .theme-picker
@@ -31,7 +35,7 @@ for percent in range(10, 90, 5)
     font-size 14px
     color var(--text-primary)
     background-color var(--bg-surface)
-    border 1px solid var(--border-primary)
+    border 1px solid var(--border-nav)
     border-radius radius-md
     box-shadow 0 4px 12px var(--shadow)
 

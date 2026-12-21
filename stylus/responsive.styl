@@ -9,6 +9,9 @@ hide-at-breakpoint()
         justify-self center
         text-align center
 
+        h1, p
+            margin-inline auto
+
     .teaser-section .teaser-intro
         max-width none
 
@@ -24,11 +27,8 @@ hide-at-breakpoint()
         padding-right unquote('clamp(2rem, 4vw, 4rem)')
 
 @media screen and (min-width: tablet-start) and (hover: hover) and (prefers-reduced-motion: no-preference)
-    .test-banner.teaser
-        transition transform 300ms ease-out
-
-        &:hover
-            transform translateY(-10px)
+    .test-banner.teaser:hover
+        transform translateY(-10px)
 
 // Tablet
 @media screen and (min-width: tablet-start) and (max-width: (laptop-start - 0.02px))
@@ -44,3 +44,19 @@ hide-at-breakpoint()
 @media screen and (min-width: (laptop-end + 1px))
     .hide-xl
         hide-at-breakpoint()
+
+// Allow for the narrower content column alongside the fixed sidebar.
+@media screen and (max-width: 1023.98px)
+    .sidebar-dashboard .teaser-grid
+        grid-template-columns 1fr
+
+@media screen and (max-width: 540px)
+    .sidebar-dashboard
+        .equipment-sidebar
+            font-size 0.8125rem
+
+        .site-nav
+            padding spacing-sm
+
+        .test-banner
+            padding-inline 4vw
