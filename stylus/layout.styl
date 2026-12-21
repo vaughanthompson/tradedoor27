@@ -203,8 +203,24 @@ body > .background-layer:not(.scroll)
             color var(--accent)
 
     nav a
+        display flex
+        align-items center
+        gap spacing-sm
         padding-block spacing-md
         border-bottom 1px solid var(--border-nav)
+
+    .nav-initial
+        display grid
+        place-items center
+        flex-shrink 0
+        width 36px
+        height 36px
+        border-radius 50%
+        background-color var(--text-primary)
+        color var(--bg-primary)
+        font-size 18px
+        font-weight 700
+        line-height 1
 
 .sidebar-dashboard .site-nav,
 .sidebar-dashboard .sidebar-header

@@ -7,13 +7,6 @@
     const desktopNav = search.parentElement;
     const mobile = window.matchMedia('(max-width: 767.98px)');
 
-    const sidebarToggle = sidebar.querySelector('.sidebar-toggle');
-    sidebarToggle.addEventListener('click', () => {
-        const collapsed = document.body.classList.toggle('sidebar-collapsed');
-        sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
-        sidebarToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
-    });
-
     // Move the existing controls so their values and event listeners stay intact.
     function restoreLayout() {
         if (menu.open || sidebar.parentElement !== menu) return;

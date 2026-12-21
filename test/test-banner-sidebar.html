@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body id="overview" class="banner-demo sidebar-dashboard">
+    <script src="/js/sidebar.js"></script>
     <div class="background-layer" aria-hidden="true">
         <div class="grain-bg"></div>
         <div class="tint tint-dark-10 tint-light-5"></div>
@@ -42,10 +43,10 @@
             </button>
         </header>
         <nav id="equipment-links" aria-label="Equipment guide">
-            <a href="#equipment">Excavators</a>
-            <a href="/test/test-dark-mode-fullscreen.html#machine-size">Machine size</a>
-            <a href="/test/test-dark-mode-fullscreen.html#attachments">Attachments</a>
-            <a href="/test/test-dark-mode-fullscreen.html#comparison">Compare models</a>
+            <a class="activeLink" href="#equipment" aria-label="Excavators" title="Excavators"><span class="nav-initial op-dark-30 op-light-90" aria-hidden="true">E</span><span class="nav-label">Excavators</span></a>
+            <a href="/test/test-dark-mode-fullscreen.html#machine-size" aria-label="Machine size" title="Machine size"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">M</span><span class="nav-label">Machine size</span></a>
+            <a href="/test/test-dark-mode-fullscreen.html#attachments" aria-label="Attachments" title="Attachments"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">A</span><span class="nav-label">Attachments</span></a>
+            <a href="/test/test-dark-mode-fullscreen.html#comparison" aria-label="Compare models" title="Compare models"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">C</span><span class="nav-label">Compare models</span></a>
         </nav>
         <div id="sidebar-appearance" class="theme-picker" data-theme-picker role="radiogroup" aria-label="Appearance">
             <label title="System">

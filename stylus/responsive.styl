@@ -135,6 +135,9 @@ html.menu-open
             height 44px
             font-size 1rem
 
+        .nav-initial
+            display none
+
         .theme-picker
             flex-direction row
 
@@ -172,6 +175,11 @@ html.menu-open
     #mobile-menu[open]
         animation mobile-menu-open 300ms ease-out
 
+// Keep the longest label visible on narrow tablets.
+@media screen and (min-width: tablet-start) and (max-width: 839px)
+    .sidebar-dashboard .equipment-sidebar
+        --sidebar-inset: 8px
+
 // Collapsible dashboard sidebar
 .sidebar-toggle, .brand-short
     display none
@@ -202,6 +210,12 @@ html.menu-open
                 background-color var(--bg-surface)
                 color var(--accent)
 
+        .nav-label
+            font-size 1.0625rem
+            white-space nowrap
+            overflow hidden
+            text-overflow ellipsis
+
         &.sidebar-collapsed
             --sidebar-width: 100px
 
@@ -211,7 +225,16 @@ html.menu-open
             .sidebar-header
                 font-size 1rem
 
-            .equipment-sidebar > nav, .equipment-sidebar > .theme-picker, .brand-full
+            .nav-initial
+                // Centre the badge in the 100px rail, allowing for padding and border.
+                margin-left 19.5px
+
+            .nav-label
+                opacity 0
+                visibility hidden
+                transform translateX(-6px)
+
+            .equipment-sidebar > .theme-picker, .brand-full
                 display none
 
             .brand-short
@@ -225,7 +248,16 @@ html.menu-open
         transition padding-left 300ms ease-out
 
         .equipment-sidebar
-            transition width 300ms ease-out
+            transition width 300ms ease-out, padding-inline 300ms ease-out
+
+        .nav-initial
+            transition margin-left 300ms ease-out
+
+        .nav-label
+            transition opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s
+
+        &.sidebar-collapsed .nav-label
+            transition opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms
 
         .sidebar-toggle svg
             transition transform 300ms ease-out

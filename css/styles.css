@@ -227,6 +227,17 @@ hr {
 .dark-fullscreen body {
   background-image: var(--bg-gradient);
 }
+nav a.activeLink,
+nav a.activeLink .nav-label {
+  font-weight: 700 !important;
+  color: rgb(var(--tint-rgb)) !important;
+}
+nav a.activeLink .nav-initial,
+nav a.activeLink .nav-icon,
+nav a.activeLink svg,
+nav a.activeLink img {
+  opacity: 1 !important;
+}
 @font-face {
   font-family: 'Satoshi';
   src: url("/fonts/satoshi/fonts/Satoshi-Variable.woff2") format('woff2');
@@ -830,8 +841,32 @@ body > .background-layer:not(.scroll) {
   color: var(--accent);
 }
 .equipment-sidebar nav a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
   padding-block: 16px;
   border-bottom: 1px solid var(--border-nav);
+}
+.equipment-sidebar .nav-initial {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
 }
 .sidebar-dashboard .site-nav,
 .sidebar-dashboard .sidebar-header {
@@ -1293,6 +1328,9 @@ html.menu-open {
     height: 44px;
     font-size: 1rem;
   }
+  #mobile-menu .nav-initial {
+    display: none;
+  }
   #mobile-menu .theme-picker {
     -webkit-box-orient: horizontal;
     -o-box-orient: horizontal;
@@ -1331,6 +1369,11 @@ html.menu-open {
     animation: mobile-menu-open 300ms ease-out;
   }
 }
+@media screen and (min-width: 768px) and (max-width: 839px) {
+  .sidebar-dashboard .equipment-sidebar {
+    --sidebar-inset: 8px;
+  }
+}
 .sidebar-toggle,
 .brand-short {
   display: none;
@@ -1366,6 +1409,12 @@ html.menu-open {
     background-color: var(--bg-surface);
     color: var(--accent);
   }
+  .sidebar-dashboard .nav-label {
+    font-size: 1.0625rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .sidebar-dashboard.sidebar-collapsed {
     --sidebar-width: 100px;
   }
@@ -1375,7 +1424,15 @@ html.menu-open {
   .sidebar-dashboard.sidebar-collapsed .sidebar-header {
     font-size: 1rem;
   }
-  .sidebar-dashboard.sidebar-collapsed .equipment-sidebar > nav,
+  .sidebar-dashboard.sidebar-collapsed .nav-initial {
+    margin-left: 19.5px;
+  }
+  .sidebar-dashboard.sidebar-collapsed .nav-label {
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transform: translateX(-6px);
+    transform: translateX(-6px);
+  }
   .sidebar-dashboard.sidebar-collapsed .equipment-sidebar > .theme-picker,
   .sidebar-dashboard.sidebar-collapsed .brand-full {
     display: none;
@@ -1394,8 +1451,26 @@ html.menu-open {
     transition: padding-left 300ms ease-out;
   }
   .sidebar-dashboard .equipment-sidebar {
-    -webkit-transition: width 300ms ease-out;
-    transition: width 300ms ease-out;
+    -webkit-transition: width 300ms ease-out, padding-inline 300ms ease-out;
+    transition: width 300ms ease-out, padding-inline 300ms ease-out;
+  }
+  .sidebar-dashboard .nav-initial {
+    -webkit-transition: margin-left 300ms ease-out;
+    transition: margin-left 300ms ease-out;
+  }
+  .sidebar-dashboard .nav-label {
+    -webkit-transition: opacity 200ms ease-out 100ms, -webkit-transform 200ms ease-out 100ms, visibility 0s;
+    -webkit-transition: opacity 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
+    transition: opacity 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
+    transition: opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s;
+    transition: opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s, -webkit-transform 200ms ease-out 100ms;
+  }
+  .sidebar-dashboard.sidebar-collapsed .nav-label {
+    -webkit-transition: opacity 150ms ease-out, -webkit-transform 150ms ease-out, visibility 0s 150ms;
+    -webkit-transition: opacity 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
+    transition: opacity 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
+    transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms;
+    transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms, -webkit-transform 150ms ease-out;
   }
   .sidebar-dashboard .sidebar-toggle svg {
     -webkit-transition: -webkit-transform 300ms ease-out;
