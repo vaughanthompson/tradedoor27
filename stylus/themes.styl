@@ -33,3 +33,9 @@
     --grain-opacity: 0.05
     --shadow: rgba(0, 0, 0, 0.08)
     --bg-gradient: unquote('linear-gradient(to right, var(--bg-primary) 50%, var(--bg-secondary) 100%)')
+
+// Crossfade the page when switching themes.
+::view-transition-old(root),
+::view-transition-new(root)
+    animation-duration 220ms
+    animation-timing-function ease-in-out

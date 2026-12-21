@@ -5,8 +5,30 @@ hide-at-breakpoint()
 
 // Mobile
 @media screen and (max-width: (tablet-start - 0.02px))
+    .test-banner .banner-copy
+        justify-self center
+        text-align center
+
+    .teaser-section .teaser-intro
+        max-width none
+
+    .teaser-grid
+        grid-template-columns 1fr
+
     .hide-m
         hide-at-breakpoint()
+
+// Teasers above mobile
+@media screen and (min-width: tablet-start)
+    .test-banner.teaser
+        padding-right unquote('clamp(2rem, 4vw, 4rem)')
+
+@media screen and (min-width: tablet-start) and (hover: hover) and (prefers-reduced-motion: no-preference)
+    .test-banner.teaser
+        transition transform 300ms ease-out
+
+        &:hover
+            transform translateY(-10px)
 
 // Tablet
 @media screen and (min-width: tablet-start) and (max-width: (laptop-start - 0.02px))

@@ -1,5 +1,12 @@
 // layout.styl
 
+.site-nav
+    display flex
+    justify-content flex-end
+    padding spacing-sm spacing-md
+    background-color var(--bg-primary)
+    border-bottom 1px solid var(--border-primary)
+
 // Use body for the page or .bg-host for a banner, card or section.
 .bg-host
     position relative
@@ -43,7 +50,6 @@ body > .background-layer:not(.scroll)
     display grid
     grid-template-columns repeat(2, minmax(0, 1fr))
     gap 1px
-    padding-top 72px
     background-color var(--border-primary)
 
     > div
@@ -57,3 +63,84 @@ body > .background-layer:not(.scroll)
     for tone in extreme primary secondary surface
         &.swatch-{tone}
             background-color unquote('var(--bg-' + tone + ')')
+
+// Full-width linked banner
+.test-banner
+    display grid
+    align-items center
+    box-sizing border-box
+    width 100%
+    height 90vh
+    padding 0 7vw
+    color var(--text-primary)
+    text-decoration none
+
+    &:focus-visible
+        outline 3px solid var(--accent)
+        outline-offset -4px
+
+    .banner-copy
+        max-width 44ch
+        line-height 1.5
+
+        h1
+            margin-top 0
+
+        > span
+            font-weight 700
+
+    &:hover .banner-copy > span
+        text-decoration underline
+
+.teaser-section
+    box-sizing border-box
+    width 100%
+    max-width 1500px
+    margin-inline auto
+    padding unquote('clamp(3rem, 6vw, 6rem)') 0
+
+    .teaser-intro
+        max-width 60vw
+        margin 0 auto unquote('clamp(2rem, 4vw, 4rem)')
+        text-align center
+
+        h2
+            margin-top 0
+
+        p
+            margin 0
+            line-height 1.5
+
+@media screen and (max-width: 1499.98px)
+    .teaser-section
+        padding-inline unquote('clamp(1rem, 4vw, 3rem)')
+
+.teaser-grid
+    display grid
+    grid-template-columns repeat(3, minmax(0, 1fr))
+    gap unquote('clamp(1rem, 2vw, 2rem)')
+
+.test-banner.teaser
+    height auto
+    min-height unquote('clamp(18rem, 30vw, 28rem)')
+    padding unquote('clamp(1rem, 2.5vw, 2.5rem)')
+    padding-bottom unquote('clamp(1.5rem, 2.5vw + 0.5rem, 3rem)')
+    border-radius radius-lg
+    align-items end
+    overflow-wrap anywhere
+    text-wrap balance
+
+    &:first-child
+        --bg-position: left center
+
+    &:last-child
+        --bg-position: right center
+
+    h3, p
+        margin 0
+
+    p
+        margin-top spacing-sm
+
+    &:hover h3
+        //text-decoration underline

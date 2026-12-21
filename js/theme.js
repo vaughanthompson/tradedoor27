@@ -3,38 +3,66 @@
     const key = 'theme';
     let preference = 'system';
 
-    try {
-        const saved = localStorage.getItem(key);
-        if (saved === 'light' || saved === 'dark') preference = saved;
-    } catch {
-        // Storage may be unavailable in private browsing.
+    function restorePreference() {
+        try {
+            const saved = localStorage.getItem(key);
+            preference = ['system', 'light', 'dark'].includes(saved) ? saved : 'system';
+        } catch {
+            // Retain the current choice if storage is blocked.
+        }
+        applyTheme();
     }
 
     function updateBackgrounds() {
         const theme = document.documentElement.dataset.theme;
-        document.querySelectorAll('picture[data-bg]').forEach(picture => {
-            picture.querySelectorAll('source[data-size], img[data-size]').forEach(element => {
-                const url = `/images/${picture.dataset.bg}-${theme}-${element.dataset.size}.webp`;
-                const attribute = element.tagName === 'SOURCE' ? 'srcset' : 'src';
-                if (element.getAttribute(attribute) !== url) element.setAttribute(attribute, url);
-            });
+        const images = document.querySelectorAll(
+            '.background-layer source[data-light][data-dark], .background-layer img[data-light][data-dark]'
+        );
+        images.forEach(element => {
+            const url = element.dataset[theme];
+            const attribute = element.tagName === 'SOURCE' ? 'srcset' : 'src';
+            if (url && element.getAttribute(attribute) !== url) element.setAttribute(attribute, url);
         });
     }
 
+    function resolvedTheme() {
+        if (preference !== 'system') return preference;
+        return system.matches ? 'dark' : 'light';
+    }
+
     function applyTheme() {
-        const automatic = system.matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = preference === 'system' ? automatic : preference;
+        const theme = resolvedTheme();
+        const current = document.documentElement.dataset.theme;
+        if (current && current !== theme && document.startViewTransition &&
+            document.visibilityState === 'visible' &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(renderTheme);
+        } else {
+            renderTheme();
+        }
+    }
+
+    function renderTheme() {
+        document.documentElement.dataset.theme = resolvedTheme();
+        const selected = document.querySelector(`[data-theme-picker] input[value="${preference}"]`);
+        if (selected) selected.checked = true;
         updateBackgrounds();
     }
 
-    applyTheme();
+    restorePreference();
     system.addEventListener('change', applyTheme);
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restorePreference();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restorePreference();
+        else applyTheme();
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
-        updateBackgrounds();
+        applyTheme();
         const picker = document.querySelector('[data-theme-picker]');
         if (!picker) return;
-        picker.querySelector(`input[value="${preference}"]`).checked = true;
         picker.addEventListener('change', event => {
             preference = event.target.value;
             applyTheme();
