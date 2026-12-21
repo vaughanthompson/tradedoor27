@@ -211,6 +211,7 @@ html.menu-open
                 color var(--accent)
 
         .nav-label
+            min-width 0
             font-size 1.0625rem
             white-space nowrap
             overflow hidden
@@ -234,10 +235,11 @@ html.menu-open
                 color var(--nav-chevron)
                 transform translateY(-50%) rotate(180deg)
 
-        &:not(.sidebar-collapsed) .activeLink .nav-label
+        .activeLink .nav-label
             margin-right 40px
-            white-space normal
-            overflow-wrap normal
+
+        &.sidebar-collapsed .activeLink .nav-label
+            margin-right 0
 
         &.sidebar-collapsed
             --sidebar-width: 100px
@@ -279,10 +281,11 @@ html.menu-open
             transition margin-left 300ms ease-out
 
         .nav-label, .equipment-sidebar nav a.activeLink::after
-            transition opacity 200ms ease-out 100ms, transform 200ms ease-out 100ms, visibility 0s
+            // Reveal once the rail has nearly reached its expanded width.
+            transition opacity 160ms ease-out 240ms, transform 160ms ease-out 240ms, visibility 0s 240ms
 
         &.sidebar-collapsed .nav-label, &.sidebar-collapsed .equipment-sidebar nav a.activeLink::after
-            transition opacity 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms
+            transition opacity 100ms ease-out, transform 100ms ease-out, visibility 0s 100ms
 
         .sidebar-toggle::before
             transition transform 300ms ease-out
