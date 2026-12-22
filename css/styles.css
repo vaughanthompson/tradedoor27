@@ -1539,6 +1539,18 @@ html:has(> body.sidebar-dashboard) {
   padding-block: 16px;
   border-bottom: 1px solid var(--border-nav);
 }
+.equipment-sidebar .nav-new {
+  display: inline-block;
+  vertical-align: super;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background-color: #24734c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
 .equipment-sidebar .sidebar-link:not(.activeLink) {
   -webkit-transition: color 250ms ease-out;
   transition: color 250ms ease-out;
@@ -1566,12 +1578,15 @@ html:has(> body.sidebar-dashboard) {
   color: transparent !important;
   opacity: 1 !important;
 }
+:root[data-theme='dark'] .equipment-sidebar {
+  --nav-icon-opacity: 20%;
+}
 .nav-initial {
   background-color: var(--text-primary);
   color: var(--bg-primary);
 }
 .nav-initial.nav-icon {
-  background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  background-color: color-mix(in srgb, var(--text-primary) var(--nav-icon-opacity, 10%), transparent);
   color: var(--text-primary);
 }
 .sidebar-dashboard .site-nav,
@@ -1787,6 +1802,15 @@ details[open] > summary .account-chevron {
 }
 .notifications summary {
   position: relative;
+}
+.notifications .notification-message button {
+  display: inline;
+  width: auto;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .notifications .notification-dot {
   position: absolute;
@@ -2907,6 +2931,9 @@ html.menu-open {
     right: 10px;
     -webkit-transform: translateY(-50%) rotate(180deg);
     transform: translateY(-50%) rotate(180deg);
+  }
+  .sidebar-dashboard:not(.sidebar-collapsed) .nav-with-badge {
+    white-space: normal;
   }
   .sidebar-dashboard:not(.sidebar-collapsed) a.activeLink .nav-label,
   .sidebar-dashboard:not(.sidebar-collapsed) a.sidebar-link:hover .nav-label,

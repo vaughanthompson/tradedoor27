@@ -258,6 +258,18 @@ html:has(> body.sidebar-dashboard)
         padding-block spacing-md
         border-bottom 1px solid var(--border-nav)
 
+    .nav-new
+        display inline-block
+        vertical-align super
+        white-space nowrap
+        padding 2px 6px
+        border-radius 999px
+        background-color #24734c
+        color #fff
+        font-size 11px
+        font-weight 700
+        line-height 1.2
+
     .sidebar-link:not(.activeLink)
         transition color 250ms ease-out
 
@@ -280,12 +292,15 @@ html:has(> body.sidebar-dashboard)
         color transparent !important
         opacity 1 !important
 
+:root[data-theme='dark'] .equipment-sidebar
+    --nav-icon-opacity: 20%
+
 .nav-initial
     background-color var(--text-primary)
     color var(--bg-primary)
 
     &.nav-icon
-        background-color unquote('color-mix(in srgb, var(--text-primary) 10%, transparent)')
+        background-color unquote('color-mix(in srgb, var(--text-primary) var(--nav-icon-opacity, 10%), transparent)')
         color var(--text-primary)
 
 .sidebar-dashboard .site-nav,
@@ -441,6 +456,15 @@ details[open] > summary .account-chevron
 .notifications
     summary
         position relative
+
+    .notification-message button
+        display inline
+        width auto
+        padding 0
+        font inherit
+        cursor pointer
+        text-decoration underline
+        text-underline-offset 3px
 
     .notification-dot
         position absolute

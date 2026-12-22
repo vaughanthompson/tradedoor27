@@ -3,6 +3,36 @@ document.addEventListener('includes-ready', () => {
     if (!account) return;
 
     const notifications = account.querySelector('.notifications');
+    const messages = notifications.querySelectorAll('.notification-message');
+    const centre = document.querySelector('#equipment-links a[href="#message-centre"]');
+    const unread = new Set(messages);
+
+    function updateMessageCount() {
+        if (!centre) return;
+        const label = `Message centre (${unread.size} unread)`;
+        centre.querySelector('.nav-label').textContent = label;
+        centre.setAttribute('aria-label', label);
+    }
+
+    updateMessageCount();
+    notifications.querySelector('.notification-dot').hidden = !messages.length;
+    if (messages.length) {
+        notifications.querySelector('summary').setAttribute('aria-label', `Notifications, ${messages.length} unread`);
+    }
+
+    messages.forEach(message => {
+        const button = message.querySelector('button');
+        const rest = message.querySelector('span');
+        button.addEventListener('click', () => {
+            rest.hidden = !rest.hidden;
+            button.setAttribute('aria-expanded', String(!rest.hidden));
+            button.textContent = rest.hidden ? '... Read more' : ' Show less';
+            unread.delete(message);
+            updateMessageCount();
+        });
+    });
+
+    // Viewing the bell clears the alert independently of reading each message.
     notifications.addEventListener('toggle', () => {
         if (!notifications.open) return;
         notifications.querySelector('.notification-dot').hidden = true;
