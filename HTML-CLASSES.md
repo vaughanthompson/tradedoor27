@@ -77,6 +77,48 @@ Replace `{size}` with `m`, `t`, `l` or `xl` from the table above.
 
 A teaser reusing the same artwork can reference the hero folder’s mobile and tablet files directly if both crops work.
 
+### Example with shared artwork across themes
+
+Place this inside a hero’s `banner bg-host` link. Replace the example `2027/01-summer-sale/parts/` folder with your artwork folder. The browser selects the image by viewport width. Switching themes keeps the same image because the markup omits `data-light` and `data-dark`.
+
+```html
+<div class="background-layer" aria-hidden="true">
+    <picture>
+        <source media="(min-width: 1801px)" srcset="/images/banners/2027/01-summer-sale/parts/bg-xl.webp">
+        <source media="(min-width: 1200px)" srcset="/images/banners/2027/01-summer-sale/parts/bg-l.webp">
+        <source media="(min-width: 768px)" srcset="/images/banners/2027/01-summer-sale/parts/bg-t.webp">
+        <img src="/images/banners/2027/01-summer-sale/parts/bg-m.webp" alt="">
+    </picture>
+</div>
+```
+
+For a teaser, remove the first two `<source>` elements. For one image at every viewport width, use just the `<img>` directly inside `background-layer`.
+
+### Example with themed artwork
+
+Place this inside a hero’s `banner bg-host` link and load [theme.js](js/theme.js) in the document head. The script sets `srcset` on each source and `src` on the fallback image for the selected theme. The browser then chooses the size by viewport width.
+
+```html
+<div class="background-layer" aria-hidden="true">
+    <picture>
+        <source media="(min-width: 1801px)"
+                data-light="/images/banners/evergreen/earthmoving/bg-light-xl.webp"
+                data-dark="/images/banners/evergreen/earthmoving/bg-dark-xl.webp">
+        <source media="(min-width: 1200px)"
+                data-light="/images/banners/evergreen/earthmoving/bg-light-l.webp"
+                data-dark="/images/banners/evergreen/earthmoving/bg-dark-l.webp">
+        <source media="(min-width: 768px)"
+                data-light="/images/banners/evergreen/earthmoving/bg-light-t.webp"
+                data-dark="/images/banners/evergreen/earthmoving/bg-dark-t.webp">
+        <img
+             data-light="/images/banners/evergreen/earthmoving/bg-light-m.webp"
+             data-dark="/images/banners/evergreen/earthmoving/bg-dark-m.webp" alt="">
+    </picture>
+</div>
+```
+
+For a themed teaser, keep the 768px source and the fallback image, including both theme attributes on each. When adapting this example, change the folder in all light and dark paths together.
+
 **Check the crop.** The background uses `object-fit: cover` and centres the image by default. A wide teaser can crop much of a portrait image’s top and bottom. Keep the subject near the centre, put headings and calls to action in `banner-copy`, and check both the single-column and multi-column layouts. Adjust the focal point on the host with `style="--bg-position: center 35%"` if needed.
 
 ## Layout
