@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
   <style>
-    /* 3s at rest, 0.5s out, 1s solid, 0.5s back in. */
+    /* 4s at rest, 0.5s out, 0.5s back in. */
     @media (prefers-reduced-motion: no-preference) {
       #cutout { animation: sweep 5s ease-in-out infinite; }
     }
     @keyframes sweep {
-      0%, 60% { transform: translateX(0); }
-      70% { transform: translateX(76px); animation-timing-function: step-end; }
+      0%, 80% { transform: translateX(0); }
+      89.999% { transform: translateX(76px); animation-timing-function: step-end; }
       90% { transform: translateX(-81px); }
       100% { transform: translateX(0); }
     }

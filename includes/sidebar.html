@@ -30,21 +30,24 @@
         </summary>
         <div class="company-links">
             <!-- Replace these demo fragments when company pages are available. -->
-            <a href="#order-history">
+            <a href="#order-history"
+               data-hint="Review past orders and download account statements.">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Zm4 5h6m-6 4h6m-6 4h3"/>
                 </svg>
                 Order History &amp; Statements
             </a>
-            <a href="#company-profile">
+            <a href="#company-profile"
+               data-hint="View or edit your company's contact details and billing information.">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 21h18M5 21V3h10v18m0-12h4v12M9 7h2m-2 4h2m-2 4h2m-1 6v-2"/>
                 </svg>
                 Company Profile
             </a>
-            <a href="#team">
+            <a href="#team"
+               data-hint="View, add or edit team members attached to this company.">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="9" cy="8" r="3.5"/>
@@ -52,7 +55,8 @@
                 </svg>
                 Team Members
             </a>
-            <a class="change-company" href="#change-company">
+            <a class="change-company" href="#change-company"
+               data-hint="Switch to another company linked to your login.">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/>
@@ -62,13 +66,65 @@
         </div>
     </details>
 
-    <nav id="equipment-links" aria-label="Equipment guide">
-        <a href="#overview" title="Home / My Dashboard"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">H</span><span class="nav-label">Dashboard Home</span></a>
-        <a href="#equipment" aria-label="Excavators" title="Excavators"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">E</span><span class="nav-label">Excavators</span></a>
-        <a href="/test/test-component-playground.html#machine-size" aria-label="Machine size" title="Machine size"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">M</span><span class="nav-label">Machine size</span></a>
-        <a href="/test/test-component-playground.html#attachments" aria-label="Attachments" title="Attachments"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">A</span><span class="nav-label">Attachments</span></a>
-        <a href="/test/test-component-playground.html#comparison" aria-label="Compare models" title="Compare models"><span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">C</span><span class="nav-label">Compare models</span></a>
+    <nav id="equipment-links" aria-label="Dashboard and orders">
+        <a class="sidebar-link" href="#overview" aria-label="Home / Dashboard"
+           data-hint="See your recent orders and account activity in one place.">
+            <span class="nav-initial nav-icon" aria-hidden="true">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-8 9 8v11h-6v-8H9v8H3Z"/>
+                </svg>
+            </span>
+            <span class="nav-label">Home / Dashboard</span>
+        </a>
+        <a class="sidebar-link" href="#cart" aria-label="Your cart ($0, 0 item/s)"
+           data-hint="Review your items and update quantities before checkout.">
+            <span class="nav-initial nav-icon" aria-hidden="true">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+                </svg>
+            </span>
+            <span class="nav-label">Your cart ($0, 0 item/s)</span>
+        </a>
+        <a class="sidebar-link" href="#new-order" aria-label="Start a new order"
+           data-hint="Start a new order by searching for parts, browsing popular products or use our vehicle matcher to see what's available for it.">
+            <span class="nav-initial nav-icon" aria-hidden="true">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 3h9l5 5v13H5ZM14 3v5h5m-10 6h6m-3-3v6"/>
+                </svg>
+            </span>
+            <span class="nav-label">Start a new order</span>
+        </a>
+        <a class="sidebar-link" href="#orders-processing" aria-label="Orders processing (1)"
+           data-hint="Check the progress of orders that are being prepared.">
+            <span class="nav-initial nav-icon" aria-hidden="true">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+            </span>
+            <span class="nav-label">Orders processing (1)</span>
+        </a>
+        <a class="sidebar-link" href="#saved-carts" aria-label="Saved carts / Favourite products"
+           data-hint="Reopen a saved cart or quickly reorder your favourite products.">
+            <span class="nav-initial nav-icon" aria-hidden="true">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21 3.5 12.5A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 8.5 7.5Z"/>
+                </svg>
+            </span>
+            <span class="nav-label">Saved carts / Favourite products</span>
+        </a>
     </nav>
 
-    <template data-include="theme-picker"></template>
+    <div class="sidebar-settings">
+        <template data-include="theme-picker"></template>
+        <label class="hint-switch">
+            <input type="checkbox" role="switch" id="show-hints">
+            Show hints
+        </label>
+    </div>
+    <div id="sidebar-hint" role="tooltip" hidden></div>
 </aside>

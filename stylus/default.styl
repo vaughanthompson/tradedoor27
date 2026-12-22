@@ -27,12 +27,17 @@ hr
 
 // Active navigation links, with or without a separate label.
 @media screen and (min-width: tablet-start)
-    nav a.activeLink
-        &, .nav-label
-            color unquote('rgb(var(--tint-rgb))') !important
+    nav a.activeLink .nav-label
+        color unquote('rgb(var(--tint-rgb))') !important
+
+    nav a.activeLink, nav a.sidebar-link:hover, nav a.sidebar-link:focus-visible
+        color unquote('rgb(var(--tint-rgb))') !important
 
         .nav-initial, .nav-icon, svg, img
             opacity 1 !important
 
         .nav-initial
             background-color unquote('rgb(var(--tint-rgb))')
+
+        .nav-initial.nav-icon
+            color #fff

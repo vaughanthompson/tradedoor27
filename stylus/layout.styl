@@ -258,6 +258,12 @@ html:has(> body.sidebar-dashboard)
         padding-block spacing-md
         border-bottom 1px solid var(--border-nav)
 
+    .sidebar-link:not(.activeLink)
+        transition color 250ms ease-out
+
+        .nav-icon
+            transition color 250ms ease-out, background-color 250ms ease-out
+
 // Add .badge-image and set background-image to replace the initial.
 .nav-initial, .part-badge
     display grid
@@ -277,6 +283,10 @@ html:has(> body.sidebar-dashboard)
 .nav-initial
     background-color var(--text-primary)
     color var(--bg-primary)
+
+    &.nav-icon
+        background-color unquote('color-mix(in srgb, var(--text-primary) 10%, transparent)')
+        color var(--text-primary)
 
 .sidebar-dashboard .site-nav,
 .sidebar-dashboard .sidebar-header
@@ -300,8 +310,15 @@ html:has(> body.sidebar-dashboard)
     > nav
         overflow-y auto
 
-    > .theme-picker
+    > .sidebar-settings
+        display flex
+        flex-wrap wrap
+        align-items center
+        gap 8px 16px
         margin-top auto
+        flex-shrink 0
+
+    .theme-picker
         flex-shrink 0
         align-self flex-start
         box-sizing border-box
@@ -317,7 +334,7 @@ html:has(> body.sidebar-dashboard)
             opacity 1
 
 @media screen and (max-width: 1023.98px)
-    .sidebar-dashboard .equipment-sidebar > .theme-picker
+    .sidebar-dashboard .equipment-sidebar .theme-picker
         flex-direction column
 
 // Button samples on the typography test page

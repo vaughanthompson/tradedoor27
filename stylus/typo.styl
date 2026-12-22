@@ -129,7 +129,7 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
     font-size 14px
 
 @media screen and (min-width: tablet-start)
-    nav a.activeLink
+    nav a.activeLink, nav a.sidebar-link:focus-visible:not(:hover)
         &, .nav-label
             font-weight 500 !important
 
@@ -217,7 +217,7 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
         font-size unquote('clamp(0.5625rem, 1.5vw, 1.5rem)')
         line-height 1.1
 
-    .equipment-sidebar > .theme-picker
+    .equipment-sidebar .theme-picker
         text-align center
 
 .equipment-sidebar

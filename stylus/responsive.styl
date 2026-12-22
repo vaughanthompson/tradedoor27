@@ -92,6 +92,9 @@ html.menu-open
             border 0
             cursor pointer
 
+    .hint-switch, #sidebar-hint
+        display none
+
     #mobile-menu
         position fixed
         inset 0
@@ -119,7 +122,7 @@ html.menu-open
         .nav-search
             height 44px
 
-        #equipment-links .nav-initial
+        #equipment-links .nav-initial:not(.nav-icon)
             display none
 
         .theme-picker
@@ -219,11 +222,11 @@ html.menu-open
             min-width 0
             overflow hidden
 
-        .sidebar-toggle::before, .equipment-sidebar nav a.activeLink::after
+        .sidebar-toggle::before, .equipment-sidebar nav a.activeLink::after, .equipment-sidebar nav a.sidebar-link:hover::after, .equipment-sidebar nav a.sidebar-link:focus-visible::after
             content ''
             nav-chevron()
 
-        .equipment-sidebar nav a.activeLink
+        .equipment-sidebar nav a.activeLink, .equipment-sidebar nav a.sidebar-link:hover, .equipment-sidebar nav a.sidebar-link:focus-visible
             position relative
 
             &::after
@@ -232,8 +235,9 @@ html.menu-open
                 right 10px
                 transform translateY(-50%) rotate(180deg)
 
-        .activeLink .nav-label
-            margin-right 40px
+        &:not(.sidebar-collapsed)
+            a.activeLink .nav-label, a.sidebar-link:hover .nav-label, a.sidebar-link:focus-visible .nav-label
+                margin-right 40px
 
         &.sidebar-collapsed
             --sidebar-width: 110px
@@ -282,7 +286,7 @@ html.menu-open
                 // Balance the sidebar's 1px right border.
                 padding-left 1px
 
-            .nav-label, .equipment-sidebar nav a.activeLink::after
+            .nav-label, .equipment-sidebar nav a.activeLink::after, .equipment-sidebar nav a.sidebar-link:hover::after, .equipment-sidebar nav a.sidebar-link:focus-visible::after
                 opacity 0
                 visibility hidden
 
@@ -290,7 +294,7 @@ html.menu-open
                 width 0
                 margin-right 0
 
-            .equipment-sidebar > .theme-picker
+            .equipment-sidebar > .sidebar-settings
                 display none
 
             .brand
@@ -327,11 +331,11 @@ html.menu-open
             .brand-full, .brand-short
                 transition opacity 120ms ease-out
 
-        .nav-label, .equipment-sidebar nav a.activeLink::after
+        .nav-label, .equipment-sidebar nav a.activeLink::after, .equipment-sidebar nav a.sidebar-link:hover::after, .equipment-sidebar nav a.sidebar-link:focus-visible::after
             // Reveal once the rail has nearly reached its expanded width.
             transition opacity 160ms ease-out 240ms, transform 160ms ease-out 240ms, visibility 0s 240ms
 
-        &.sidebar-collapsed .nav-label, &.sidebar-collapsed .equipment-sidebar nav a.activeLink::after
+        &.sidebar-collapsed .nav-label, &.sidebar-collapsed .equipment-sidebar nav a.activeLink::after, &.sidebar-collapsed .equipment-sidebar nav a.sidebar-link:hover::after, &.sidebar-collapsed .equipment-sidebar nav a.sidebar-link:focus-visible::after
             transition opacity 100ms ease-out, transform 100ms ease-out, visibility 0s 100ms
 
         .sidebar-toggle::before
