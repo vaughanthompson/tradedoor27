@@ -1,6 +1,6 @@
 # TradeDoor HTML class reference
 
-[Banner copy](#banner-copy) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
+[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
 
 Use the class names as written, without a leading dot. Load the shared stylesheet on each page. For themes and images with `data-light` and `data-dark`, put these lines in the document head. Dark is the default unless the visitor has a saved preference.
 
@@ -46,6 +46,23 @@ Narrow and medium widths have a minimum of `22rem` when space permits. Below tha
 For a centred hero, use `class="banner-copy banner-copy--center"`. To make a smaller card, add `teaser` to the outer link and use an `h3` in the copy. Keep the call to action as a span inside a linked banner to avoid nesting interactive controls.
 
 See [responsive picture sources](test/test-banner.html), [a hero aligned with the teaser row](test/test-banner-teaser-width.html) and [slider examples](test/test-banner-slider.html). The current earthmoving images contain breakpoint labels. Replace them with campaign artwork before publishing.
+
+## Banner and teaser image sizes
+
+Use these WebP export sizes to match the [earthmoving assets](images/banners/evergreen/earthmoving) and the responsive templates. Dimensions are **width × height in pixels**. The browser selects the file by viewport width, even when a sidebar or slider reduces the space available for the image.
+
+| File suffix | Export size | Aspect ratio | Hero banner viewport | Teaser viewport |
+| --- | ---: | ---: | --- | --- |
+| `-m.webp` | 900 × 1800 | 1∶2 | Below 768px | Below 768px |
+| `-t.webp` | 1536 × 2048 | 3∶4 | 768–1199px | 768px and above |
+| `-l.webp` | 1920 × 1200 | 8∶5 | 1200–1800px | Unused |
+| `-xl.webp` | 2880 × 1620 | 16∶9 | 1801px and above | Unused |
+
+**Hero banners** use all four sizes. In `<picture>`, list the `<source>` elements in descending order (`xl`, `l`, `t`) followed by the `m` fallback `<img>`. **Teasers** use only the `t` source and `m` fallback, including in [sliders](test/test-banner-slider.html).
+
+For separate light and dark artwork, export a matching pair at each size, such as `bg-light-t.webp` and `bg-dark-t.webp`. Set `data-light` and `data-dark` on each source and fallback. This gives eight files for a hero or four for a standalone teaser. Teasers can reuse the hero’s mobile and tablet files if the crops work.
+
+**Check the crop.** The background uses `object-fit: cover` and centres the image by default. A wide teaser can crop much of a portrait image’s top and bottom. Keep the subject near the centre, put headings and calls to action in `banner-copy`, and check both the single-column and multi-column layouts. Adjust the focal point on the host with `style="--bg-position: center 35%"` if needed.
 
 ## Layout
 
