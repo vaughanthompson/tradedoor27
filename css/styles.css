@@ -3075,7 +3075,7 @@ html.menu-open {
   outline-offset: 2px;
 }
 :root[data-theme='light'] .parts-card {
-  --part-warning: rgba(156, 60, 12, 1);
+  --part-warning: rgba(225, 107, 46, 1);
 }
 .parts-toolbar {
   display: -webkit-box;
