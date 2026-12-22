@@ -1,0 +1,183 @@
+# TradeDoor HTML class reference
+
+[Banner copy](#banner-copy) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
+
+Use the class names as written, without a leading dot. Load the shared stylesheet on each page. For themes and images with `data-light` and `data-dark`, put these lines in the document head. Dark is the default unless the visitor has a saved preference.
+
+```html
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/styles.css">
+```
+
+## Banner copy
+
+Start with `banner bg-host` on the link and `banner-copy` on its direct child. Add **at most one modifier from each group** to that child. Width is relative to the space inside the banner padding.
+
+| Group | Classes and effects |
+| --- | --- |
+| Width | `banner-copy--narrow` 50% · `banner-copy--medium` 70% · `banner-copy--wide` 100% |
+| Horizontal position and text alignment | `banner-copy--left` · `banner-copy--center` · `banner-copy--right` |
+| Vertical position | `banner-copy--top` · `banner-copy--middle` · `banner-copy--bottom` |
+
+Without modifiers, the copy fills the available width. A hero centres it vertically, while a teaser places it at the bottom. Text normally starts on the left and centres on mobile. An explicit horizontal modifier overrides mobile centring.
+
+Narrow and medium widths have a minimum of `22rem` when space permits. Below that, they fill the available width. The heading and paragraph retain their own line-length limits of `14em` for `h1` and `44ch` for `p`. Top and bottom positions add a small gap at the selected edge.
+
+### Example with medium-width copy at the bottom right
+
+```html
+<a class="banner bg-host" href="/excavator-guide.html">
+    <div class="banner-copy banner-copy--medium banner-copy--right banner-copy--bottom">
+        <h1 class="font-s uppercase">Earthmoving equipment</h1>
+        <p>Compare excavator sizes and attachments.</p>
+        <span>Explore the guide <span aria-hidden="true">→</span></span>
+    </div>
+
+    <div class="background-layer" aria-hidden="true">
+        <img class="op-70" alt=""
+             data-light="/images/banners/evergreen/earthmoving/bg-light-l.webp"
+             data-dark="/images/banners/evergreen/earthmoving/bg-dark-l.webp">
+        <div class="grain-bg"></div>
+        <div class="tint tint-dark-10 tint-light-5"></div>
+    </div>
+</a>
+```
+
+For a centred hero, use `class="banner-copy banner-copy--center"`. To make a smaller card, add `teaser` to the outer link and use an `h3` in the copy. Keep the call to action as a span inside a linked banner to avoid nesting interactive controls.
+
+See [responsive picture sources](test/test-banner.html), [a hero aligned with the teaser row](test/test-banner-teaser-width.html) and [slider examples](test/test-banner-slider.html). The current earthmoving images contain breakpoint labels. Replace them with campaign artwork before publishing.
+
+## Layout
+
+| Class | Apply to | Effect |
+| --- | --- | --- |
+| `section-container` | Main or section | Centres content up to 1500px wide with responsive padding. |
+| `inset-content` | Article, header or div | Centres a readable column up to 75ch wide and wraps long strings. |
+| `prose` | Text container | Gives paragraphs and list items a line height of 1.6. |
+| `teaser-section` | Section | Shares the section container spacing. A direct `header.inset-content` gets centred text and a 60vw limit from 768px up. |
+| `hero-row` | Wrapper alongside `teaser-section` | Aligns the hero with the teaser grid and rounds the direct banner child. |
+| `teaser-grid` | Wrapper around teaser links | Three columns, switching to one below 768px or below 1024px on sidebar pages. |
+| `banner` | Link | Full-width hero with an 80vh minimum height. A direct child of dashboard `main` uses 67.5vh. |
+| `teaser` | Alongside `banner` | Rounded, bottom-aligned card with responsive minimum height. |
+
+```html
+<main class="section-container">
+    <article class="inset-content prose">
+        <h1>Equipment guide</h1>
+        <p>Choose a machine for your site.</p>
+    </article>
+</main>
+```
+
+## Typography
+
+| Class | Effect |
+| --- | --- |
+| `font-p` | Primary font, Satoshi |
+| `font-s` | Secondary font, TWK-Everett |
+| `fw-700` | Sets font weight with `!important`. Available suffixes are 100, 150, 200, 300, 400, 500, 600, 700, 750, 800 and 900. Actual rendering depends on the font. |
+| `uppercase` | Displays uppercase letters without changing the HTML text |
+| `text-balance` | Balances wrapping across short lines |
+| `text-justify` | Justifies text |
+
+```html
+<h2 class="font-s fw-750 uppercase text-balance">Featured equipment</h2>
+```
+
+## Backgrounds
+
+| Class | Effect |
+| --- | --- |
+| `bg-host` | Creates a positioned container for a local background. |
+| `background-layer` | Fills its host behind the content. Put it last inside the host. A direct child of `body` is fixed to the viewport. |
+| `scroll` | On a body-level `background-layer`, lets the layer scroll with the page. |
+| `grain-bg` | Adds a grain texture. Its strength comes from `--grain-opacity`. |
+
+### Tint and opacity
+
+Replace `N` with a percentage number, without a percent sign. **Tint needs the base class** `tint` on the same element. Opacity utilities work on their own.
+
+| Effect | Both themes | Dark only | Light only | Values |
+| --- | --- | --- | --- | --- |
+| Primary green background | `tint-N` | `tint-dark-N` | `tint-light-N` | 5–50 in steps of 1 |
+| Secondary orange background | `tint-secondary-N` | `tint-secondary-dark-N` | `tint-secondary-light-N` | 5–50 in steps of 1 |
+| Whole element opacity | `op-N` | `op-dark-N` | `op-light-N` | 10–90 in steps of 5 |
+
+```html
+<div class="tint tint-15">Green background, full-strength text</div>
+<div class="tint tint-secondary-dark-20 tint-secondary-light-10">Alternative part</div>
+<span class="op-dark-70 op-light-50">Supporting text</span>
+```
+
+Opacity affects all descendants. To fade only the banner image, put the opacity class on the image or picture. Omit opacity classes for 100% opacity. For a background layer, use `style="--bg-position: right center"` on the host to change the image crop.
+
+## Visibility
+
+Each class hides the element **only in its own viewport range**. Combine classes to hide it across multiple ranges.
+
+| Class | Hidden viewport widths |
+| --- | --- |
+| `hide-m` | Below 768px |
+| `hide-t` | 768px to below 1200px |
+| `hide-l` | 1200px through 1800px |
+| `hide-xl` | 1801px and above |
+
+```html
+<span class="hide-m hide-t">Laptop and large screens</span>
+```
+
+## Buttons and forms
+
+Keep `ctaButton` on every variant. Add `uppercase` independently.
+
+```html
+<button type="button" class="ctaButton">Login</button>
+<button type="button" class="ctaButton ctaButton--glass">Login</button>
+<button type="button" class="ctaButton ctaButton--glass-bright uppercase">Add</button>
+```
+
+| Class | Use |
+| --- | --- |
+| `settings-row` | Contains an instruction header and a form. They sit side by side at 960px and above. |
+| `settings-form` | Rounded themed form panel |
+| `form-fields` | Six-column grid inside the form |
+| `field` | Label wrapping an input, select or textarea. Full width by default. |
+| `span-2`, `span-3`, `span-4` | On a field, span one third, one half or two thirds from 640px up. |
+| `select-field` | Span wrapping a native select for the custom chevron and menu styling |
+| `choice` | Label wrapping a radio button or checkbox and its text |
+| `form-actions` | Footer for action buttons and status text |
+| `parts-card`, `parts-table` | Outer card and table. Keep each main part and its alternatives in one `tbody`. |
+
+See [the component playground](test/test-component-playground.html) for full form and table markup. Its JavaScript simulates saving and ordering locally.
+
+## Navigation
+
+- Put `sidebar-dashboard` on the body of a sidebar page. Add `dark-header` to keep the top navigation and logo panel dark in both themes.
+- `nav-initial` creates a circular letter badge. Use `part-badge` in the parts table. Add `badge-image` and a background image to replace the visible letter.
+- `activeLink` highlights a navigation link from 768px up. The sidebar script sets it and `aria-current` automatically.
+- `theme-picker` styles the appearance controls. Use the [shared theme picker](includes/theme-picker.html) for the required radio buttons and data attributes.
+
+```html
+<span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">S</span>
+<span class="nav-initial badge-image" aria-hidden="true"
+      style="background-image: url('/images/avatar-tom.svg')">S</span>
+```
+
+Keep an accessible name on the parent link or button when hiding its badge from screen readers. See the [sidebar](test/test-banner-sidebar.html) and [dark header](test/test-banner-sidebar-dark-header.html) for include and script order. Serve pages over HTTP so the HTML partials can load.
+
+## Sliders
+
+Use `splide hero-slider` for a fading hero or `splide teaser-slider` for a responsive carousel. The teaser slider displays one card by default, two from 768px and three from 1200px. Copy the track, list, slide and `slider-controls` structure from the [slider page](test/test-banner-slider.html).
+
+Load [Splide core CSS](css/vendor/splide-core.min.css) before the main stylesheet. Load [Splide](js/vendor/splide.min.js) before [slider.js](js/slider.js) at the end of the body.
+
+## Where to edit
+
+| Setting | Source |
+| --- | --- |
+| Banner positions, containers and dashboard spacing | [layout.styl](stylus/layout.styl) |
+| Text alignment, font sizes and line lengths | [typo.styl](stylus/typo.styl) |
+| Colours and theme values | [themes.styl](stylus/themes.styl) |
+| Tint and opacity generators | [misc.styl](stylus/misc.styl) |
+| Breakpoints and spacing | [variables.styl](stylus/variables.styl) and [responsive.styl](stylus/responsive.styl) |
+| Buttons, inputs, table and carousel | [forms.styl](stylus/forms.styl), [parts.styl](stylus/parts.styl) and [slider.styl](stylus/slider.styl) |
