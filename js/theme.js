@@ -1,12 +1,13 @@
 (() => {
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     const key = 'theme';
-    let preference = 'system';
+    const defaultTheme = 'dark';
+    let preference = defaultTheme;
 
     function restorePreference() {
         try {
             const saved = localStorage.getItem(key);
-            preference = ['system', 'light', 'dark'].includes(saved) ? saved : 'system';
+            preference = ['system', 'light', 'dark'].includes(saved) ? saved : defaultTheme;
         } catch {
             // Retain the current choice if storage is blocked.
         }

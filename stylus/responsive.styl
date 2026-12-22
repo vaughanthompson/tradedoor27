@@ -5,7 +5,7 @@ hide-at-breakpoint()
 
 // Mobile
 @media screen and (max-width: (tablet-start - 0.02px))
-    .banner-demo main > .test-banner
+    main > .banner
         width auto
         margin section-inset section-inset 0
 
@@ -17,11 +17,11 @@ hide-at-breakpoint()
 
 // Teasers above mobile
 @media screen and (min-width: tablet-start)
-    .test-banner.teaser
+    .banner.teaser
         padding-right unquote('clamp(2rem, 4vw, 4rem)')
 
 @media screen and (min-width: tablet-start) and (hover: hover) and (prefers-reduced-motion: no-preference)
-    .test-banner.teaser:hover
+    .banner.teaser:hover
         transform translateY(-10px)
 
 // Tablet
@@ -50,7 +50,7 @@ hide-at-breakpoint()
         .site-nav
             padding spacing-sm
 
-        .test-banner
+        .banner
             padding-inline 4vw
 
 // Dashboard mobile navigation

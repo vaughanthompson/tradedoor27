@@ -62,14 +62,14 @@ body > .background-layer:not(.scroll)
             background-color unquote('var(--bg-' + tone + ')')
 
 // Full-width linked banner
-.test-banner
+.banner
     container-type inline-size
     display grid
     grid-template-columns minmax(0, 1fr)
     align-items center
     box-sizing border-box
     width 100%
-    height 80vh
+    min-height 80vh
     padding 0 7vw
     color var(--text-primary)
 
@@ -77,6 +77,37 @@ body > .background-layer:not(.scroll)
         outline 3px solid var(--accent)
         outline-offset -4px
 
+
+// Combine one width, one horizontal position and one vertical position.
+.banner .banner-copy
+    &.banner-copy--narrow
+        width unquote('clamp(min(22rem, 100%), 50%, 100%)')
+
+    &.banner-copy--medium
+        width unquote('clamp(min(22rem, 100%), 70%, 100%)')
+
+    &.banner-copy--wide
+        width 100%
+
+    &.banner-copy--left
+        justify-self start
+
+    &.banner-copy--center
+        justify-self center
+
+    &.banner-copy--right
+        justify-self end
+
+    &.banner-copy--top
+        align-self start
+        margin-top teaser-gap
+
+    &.banner-copy--middle
+        align-self center
+
+    &.banner-copy--bottom
+        align-self end
+        margin-bottom teaser-gap
 
 .inset-content
     max-width 75ch
@@ -106,7 +137,7 @@ body > .background-layer:not(.scroll)
 .hero-row
     padding-block teaser-gap 0
 
-    > .test-banner
+    > .banner
         border-radius radius-lg
 
 .teaser-grid
@@ -114,7 +145,7 @@ body > .background-layer:not(.scroll)
     grid-template-columns repeat(3, minmax(0, 1fr))
     gap teaser-gap
 
-.test-banner.teaser
+.banner.teaser
     height auto
     min-height unquote('clamp(18rem, 30vw, 28rem)')
     padding unquote('clamp(1rem, 2.5vw, 2.5rem)')
@@ -176,7 +207,7 @@ body > .background-layer:not(.scroll)
 html:has(> body.sidebar-dashboard)
     scroll-padding-top dashboard-header-height
 
-// Fixed sidebar banner demo
+// Fixed sidebar dashboard
 .sidebar-dashboard
     > .background-layer
         background-image var(--bg-gradient)
@@ -199,8 +230,8 @@ html:has(> body.sidebar-dashboard)
         padding var(--main-inset)
         padding-top unquote('calc(%s + var(--main-inset))' % dashboard-header-height)
 
-        > .test-banner
-            height 67.5vh
+        > .banner
+            min-height 67.5vh
             border-radius radius-lg
 
 .equipment-sidebar

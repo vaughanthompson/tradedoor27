@@ -138,7 +138,7 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
     p, li
         line-height 1.6
 
-.test-banner
+.banner
     text-decoration none
 
     .banner-copy
@@ -163,6 +163,24 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
         p
             max-width 44ch
 
+        &.banner-copy--left
+            text-align left
+
+            h1, h3, p
+                margin-inline 0 auto
+
+        &.banner-copy--center
+            text-align center
+
+            h1, h3, p
+                margin-inline auto
+
+        &.banner-copy--right
+            text-align right
+
+            h1, h3, p
+                margin-inline auto 0
+
         > span
             font-weight 700
             text-decoration underline
@@ -181,7 +199,7 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
         margin 0
         line-height 1.5
 
-.test-banner.teaser
+.banner.teaser
     overflow-wrap anywhere
     text-wrap balance
 
@@ -217,7 +235,7 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
         font-size 0.8125rem
 
 @media screen and (max-width: (tablet-start - 0.02px))
-    .test-banner .banner-copy
+    .banner .banner-copy
         justify-self center
         text-align center
 
