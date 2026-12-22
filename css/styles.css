@@ -1584,6 +1584,9 @@ html:has(> body.sidebar-dashboard) {
 :root[data-theme='dark'] .equipment-sidebar .sidebar-link:not(.activeLink):not(:hover):not(:focus-visible) {
   color: rgba(255,255,255,0.6);
 }
+:root[data-theme='dark'] .equipment-sidebar .sidebar-link:not(.activeLink):hover {
+  color: #fff !important;
+}
 .nav-initial {
   background-color: var(--text-primary);
   color: var(--bg-primary);
