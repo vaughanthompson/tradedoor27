@@ -38,7 +38,7 @@
         const hints = dashboard.querySelector('#show-hints');
         const tooltip = dashboard.querySelector('#sidebar-hint');
         try {
-            hints.checked = localStorage.getItem('sidebarHints') === 'true';
+            hints.checked = localStorage.getItem('sidebarHints') !== 'false';
         } catch {
             // Keep the switch usable without storage.
         }
