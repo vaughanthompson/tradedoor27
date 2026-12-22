@@ -106,14 +106,16 @@
                         <input type="email" name="email" autocomplete="email">
                     </label>
                     <label class="field span-3">Country
-                        <select name="country" autocomplete="country-name">
-                            <option>United States</option>
-                            <option>New Zealand</option>
-                            <option>Australia</option>
-                            <option>Canada</option>
-                            <option>United Kingdom</option>
-                            <option>Other</option>
-                        </select>
+                        <span class="select-field">
+                            <select name="country" autocomplete="country-name">
+                                <option>United States</option>
+                                <option>New Zealand</option>
+                                <option>Australia</option>
+                                <option>Canada</option>
+                                <option>United Kingdom</option>
+                                <option>Other</option>
+                            </select>
+                        </span>
                     </label>
                     <label class="field span-6">Street address
                         <input type="text" name="address-line1" autocomplete="address-line1">
@@ -133,7 +135,7 @@
                 </div>
                 <footer class="form-actions">
                     <output aria-live="polite"></output>
-                    <button type="reset">Cancel</button>
+                    <button type="reset" class="cancel">Cancel</button>
                     <button type="submit" class="ctaButton">Save</button>
                 </footer>
             </form>
@@ -173,10 +175,292 @@
                 </div>
                 <footer class="form-actions">
                     <output aria-live="polite"></output>
-                    <button type="reset">Cancel</button>
+                    <button type="reset" class="cancel">Cancel</button>
                     <button type="submit" class="ctaButton">Save</button>
                 </footer>
             </form>
+        </section>
+
+        <section class="parts-card" id="parts" aria-label="Parts catalogue">
+            <div class="parts-toolbar">
+                <label>Sort
+                    <span class="select-field">
+                        <select aria-label="Sort parts by">
+                            <option value="name">Name</option>
+                            <option value="number">Part #</option>
+                            <option value="brand">Brand</option>
+                            <option value="price">Price</option>
+                        </select>
+                    </span>
+                </label>
+                <div role="group" aria-label="Sort direction">
+                    <button type="button" class="sort-direction" aria-label="Ascending" aria-pressed="true">↑</button>
+                    <button type="button" class="sort-direction" aria-label="Descending" aria-pressed="false">↓</button>
+                </div>
+            </div>
+
+            <table class="parts-table" aria-label="Spare parts">
+                <thead>
+                    <tr>
+                        <th scope="col"><div class="part-meta"><span>Name / Part #</span><span>Category</span><span>Brand</span></div></th>
+                        <th scope="col" class="part-price">Price (ex GST)</th>
+                        <th scope="col">Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">R</span>
+                                <div>
+                                    <strong>RUBBER TRACK 230X72X46 — VIO17 TX</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987654</span>
+                                        <span>Spare Parts</span>
+                                        <span>TX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$5.68</strong>
+                            <small><b>Back-order</b> RRP $10.68</small>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987654">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987654">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">T</span>
+                                <div>
+                                    <strong>TX RUBBER TRACK 250X72X47 — VIO20</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987655</span>
+                                        <span>Spare Parts</span>
+                                        <span>TX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$6.80</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987655">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987655">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="related-note tint tint-dark-10 tint-light-20">
+                            <div>
+                                <strong>Alternative or related product</strong>
+                                <details>
+                                    <summary class="suitability">Check suitability <span>(Parts team enquiry)</span></summary>
+                                    Ask the parts team to confirm the track dimensions against your machine model and serial number before ordering.
+                                </details>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="part-row related-part tint tint-dark-10 tint-light-20">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">A</span>
+                                <div>
+                                    <strong>ALTERNATIVE EX RUBBER TRACK 250X72X47 — VIO20</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987656</span>
+                                        <span>Spare Parts</span>
+                                        <span>EX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$5.68</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987656">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987656">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">V</span>
+                                <div>
+                                    <strong>VIO25 TX RUBBER TRACK 300X52.5X74</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987657</span>
+                                        <span>Spare Parts</span>
+                                        <span>TX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$5.95</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987657">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987657">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">L</span>
+                                <div>
+                                    <strong>LOWER TRACK ROLLER — VIO30</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987658</span>
+                                        <span>Spare Parts</span>
+                                        <span>EX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$89.50</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987658">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987658">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">D</span>
+                                <div>
+                                    <strong>DRIVE SPROCKET 21T — VIO35</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987659</span>
+                                        <span>Spare Parts</span>
+                                        <span>TX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$145.00</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987659">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987659">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">H</span>
+                                <div>
+                                    <strong>HYDRAULIC RETURN FILTER — VIO45</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987660</span>
+                                        <span>Spare Parts</span>
+                                        <span>Fleetguard</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$39.95</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987660">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987660">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">E</span>
+                                <div>
+                                    <strong>ENGINE OIL FILTER — VIO50</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987661</span>
+                                        <span>Spare Parts</span>
+                                        <span>Donaldson</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$18.75</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987661">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987661">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr class="part-row">
+                        <th scope="row">
+                            <div class="part-info">
+                                <span class="part-badge" aria-hidden="true">B</span>
+                                <div>
+                                    <strong>BUCKET PIN 45X320MM — VIO55</strong>
+                                    <div class="part-meta">
+                                        <span>Part #: 12345678987662</span>
+                                        <span>Spare Parts</span>
+                                        <span>KTS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <td class="part-price">
+                            <strong>$72.40</strong>
+                        </td>
+                        <td>
+                            <form class="part-order" method="dialog">
+                                <input type="number" min="1" step="1" required value="1" aria-label="Quantity for part 12345678987662">
+                                <button type="submit" class="ctaButton" aria-label="Add part 12345678987662">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <output aria-live="polite">Demo cart · 0 items</output>
         </section>
     </main>
 
@@ -186,5 +470,6 @@
     </div>
 
     <script src="/js/playground-forms.js"></script>
+    <script src="/js/playground-parts.js"></script>
 </body>
 </html>

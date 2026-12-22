@@ -119,7 +119,7 @@ html.menu-open
         .nav-search
             height 44px
 
-        .nav-initial
+        #equipment-links .nav-initial
             display none
 
         .theme-picker
@@ -170,10 +170,20 @@ html.menu-open
 
 @media screen and (min-width: tablet-start)
     .sidebar-dashboard
+        // Keep the logo and its background out of the sidebar's scrolling area.
         .equipment-sidebar
+            top dashboard-header-height
+            padding-top spacing-md
             overflow-x hidden
+            z-index 1
 
         .sidebar-header
+            position fixed
+            inset 0 auto auto 0
+            width inherit
+            margin-inline 0
+            z-index 1
+            border-right 1px solid var(--border-nav)
             justify-content space-between
 
         .brand
@@ -211,11 +221,7 @@ html.menu-open
 
         .sidebar-toggle::before, .equipment-sidebar nav a.activeLink::after
             content ''
-            width 20px
-            height 20px
-            background-color currentColor
-            -webkit-mask url('/images/chevron.svg') center / contain no-repeat
-            mask url('/images/chevron.svg') center / contain no-repeat
+            nav-chevron()
 
         .equipment-sidebar nav a.activeLink
             position relative
@@ -230,24 +236,56 @@ html.menu-open
         .activeLink .nav-label
             margin-right 40px
 
-        &.sidebar-collapsed .activeLink .nav-label
-            margin-right 0
-
         &.sidebar-collapsed
-            --sidebar-width: 100px
+            --sidebar-width: 110px
 
             .sidebar-header
-                padding-inline 12px
+                padding-inline 22px 12px
 
-            .equipment-sidebar > nav
-                margin-right unquote('calc(12px - var(--sidebar-inset))')
+            .company-nav
+                align-self center
+                width 64px
+                margin-inline 1px 0
+
+                summary
+                    justify-content center
+
+                .company-name, .account-chevron
+                    display none
+
+                .company-links
+                    position fixed
+                    left unquote('calc(var(--sidebar-width) + 8px)')
+                    top (dashboard-header-height + 2 * spacing-md)
+                    width max-content
+                    max-height unquote('calc(100dvh - 112px)')
+                    overflow-y auto
+                    padding 6px
+                    border-radius radius-md
+                    border 1px solid var(--border-primary)
+                    background-color var(--bg-surface)
+                    box-shadow 0 8px 24px var(--shadow)
+
+                    a:not(.change-company):hover, a:not(.change-company):focus-visible
+                        border-radius radius-sm
+                        background-color unquote('rgba(var(--tint-rgb), 0.15)')
+
+            .equipment-sidebar:has(.company-nav[open])
+                z-index 2
+
+            .equipment-sidebar nav a
+                justify-content center
+                gap 0
+                // Balance the sidebar's 1px right border.
+                padding-left 1px
 
             .nav-label, .equipment-sidebar nav a.activeLink::after
                 opacity 0
                 visibility hidden
 
             .nav-label
-                transform translateX(-6px)
+                width 0
+                margin-right 0
 
             .equipment-sidebar > .theme-picker
                 display none
@@ -295,3 +333,14 @@ html.menu-open
 
         .sidebar-toggle::before
             transition transform 300ms ease-out
+
+@media screen and (max-width: (tablet-start - 0.02px))
+    .mobile-bar
+        .account-nav
+            font-size 1rem
+
+        .profile summary::before, .profile-name, .profile .account-chevron
+            display none
+
+        .menu-toggle
+            flex-shrink 0

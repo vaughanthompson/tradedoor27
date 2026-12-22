@@ -128,9 +128,10 @@ for weight in 100 150 200 300 400 500 600 700 750 800 900
 .theme-picker
     font-size 14px
 
-nav a.activeLink
-    &, .nav-label
-        font-weight 500 !important
+@media screen and (min-width: tablet-start)
+    nav a.activeLink
+        &, .nav-label
+            font-weight 500 !important
 
 // Content and banners
 .prose
@@ -205,10 +206,10 @@ nav a.activeLink
     a
         text-decoration none
 
-    .nav-initial
-        font-size 18px
-        font-weight 700
-        line-height 1
+.nav-initial
+    font-size 18px
+    font-weight 700
+    line-height 1
 
 // Responsive typography
 @media screen and (max-width: 540px)
@@ -269,3 +270,68 @@ nav a.activeLink
 
     input, select, textarea, small
         font-weight 400
+
+// Parts catalogue
+.parts-card
+    line-height 1.45
+
+    input, select, .sort-direction
+        font inherit
+
+    .sort-direction
+        font-size 1.375rem
+
+    output, thead th, .part-meta, .suitability span, .part-price::before
+        color var(--text-secondary)
+        font-size 0.9375rem
+        font-weight 500
+
+.parts-table
+    text-align left
+    overflow-wrap anywhere
+
+    th
+        text-align left
+
+    .part-price
+        text-align right
+
+    .part-price strong, .part-info strong
+        font-size unquote('clamp(1rem, 1.3vw, 1.25rem)')
+        line-height 1.25
+        font-weight 600
+
+    .part-badge
+        color var(--part-badge-color)
+        font-size 1.625rem
+
+    .related-note strong
+        color var(--accent)
+
+    .part-price b
+        color var(--part-warning)
+        text-transform uppercase
+        margin-right spacing-sm
+
+@media screen and (max-width: 959.98px)
+    .parts-table .part-price
+        text-align left
+
+.account-nav
+    summary, .sign-in
+        font-weight 700
+
+    button
+        font-family inherit
+        font-size inherit
+        text-align left
+
+    a
+        text-decoration none
+
+.company-nav
+    font-size 1rem
+    line-height 1.25
+
+    summary, .change-company
+        font-weight 700

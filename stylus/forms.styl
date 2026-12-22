@@ -105,13 +105,15 @@
         margin spacing-sm 0 0
         color var(--text-secondary)
 
-.settings-form
+.settings-form, .parts-card
     --panel-padding: unquote('clamp(1rem, 3vw, 2.5rem)')
     min-width 0
     background-color var(--form-panel)
     border 1px solid var(--border-primary)
     border-radius radius-lg
     box-shadow 0 2px 8px var(--shadow)
+
+.settings-form
     accent-color var(--accent)
 
     fieldset
@@ -141,7 +143,7 @@
         gap spacing-sm
         min-width 0
 
-    .field input, select, textarea
+    .field input, textarea
         box-sizing border-box
         width 100%
         min-width 0
@@ -177,15 +179,15 @@
     border-top 1px solid var(--border-primary)
     padding spacing-md var(--panel-padding)
 
-    output
-        margin-right auto
-        color var(--text-secondary)
-
     button
         min-height input-height
         cursor pointer
 
-    button[type='reset']
+    output
+        margin-right auto
+        color var(--text-secondary)
+
+    .cancel
         border 0
         background transparent
         color var(--text-primary)
@@ -200,3 +202,80 @@
     .settings-row
         grid-template-columns minmax(0, 1fr) minmax(0, 2fr)
         gap spacing-lg
+
+// Shared single-select control with a native menu fallback.
+.select-field
+    position relative
+    display inline-flex
+    min-width 0
+
+    &::after
+        content ''
+        position absolute
+        top 50%
+        right 12px
+        width 16px
+        height 16px
+        transform translateY(-50%) rotate(-90deg)
+        pointer-events none
+        background-color var(--text-secondary)
+        -webkit-mask url('/images/chevron.svg') center / contain no-repeat
+        mask url('/images/chevron.svg') center / contain no-repeat
+
+    select
+        appearance none
+        width 100%
+        min-width 0
+        box-sizing border-box
+        min-height input-height
+        padding spacing-sm 40px spacing-sm input-padding
+        border 1px solid unquote('color-mix(in srgb, var(--text-primary) 22%, transparent)')
+        border-radius radius-md
+        background-color var(--form-field)
+        color var(--text-primary)
+        cursor pointer
+
+        &:hover, &:focus
+            border-color var(--accent)
+            box-shadow 0 0 0 3px unquote('rgba(var(--tint-rgb), 0.12)')
+
+    &:hover::after, &:focus-within::after
+        background-color var(--accent)
+
+// Style the open menu where the browser supports customisable selects.
+@supports (appearance: base-select)
+    .select-field select, .select-field select::picker(select)
+        appearance base-select
+
+    .select-field select::picker-icon
+        display none
+
+    .select-field:has(select:open)::after
+        transform translateY(-50%) rotate(90deg)
+
+    .select-field select::picker(select)
+        margin-block 6px
+        padding 5px
+        border 1px solid var(--border-primary)
+        border-radius radius-md
+        color var(--text-primary)
+        background-color var(--form-field)
+        box-shadow 0 8px 24px var(--shadow)
+
+    .select-field option
+        min-height 40px
+        padding 6px 10px
+        border-radius radius-sm
+        gap spacing-sm
+        cursor pointer
+
+        &:checked
+            background-color unquote('rgba(var(--tint-rgb), 0.15)')
+
+        &:hover, &:focus-visible
+            background-color unquote('rgba(var(--tint-rgb), 0.25)')
+
+        &::checkmark
+            order 1
+            margin-left auto
+            color var(--accent)

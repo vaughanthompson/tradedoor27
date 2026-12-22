@@ -26,12 +26,13 @@ hr
     background-image var(--bg-gradient)
 
 // Active navigation links, with or without a separate label.
-nav a.activeLink
-    &, .nav-label
-        color unquote('rgb(var(--tint-rgb))') !important
+@media screen and (min-width: tablet-start)
+    nav a.activeLink
+        &, .nav-label
+            color unquote('rgb(var(--tint-rgb))') !important
 
-    .nav-initial, .nav-icon, svg, img
-        opacity 1 !important
+        .nav-initial, .nav-icon, svg, img
+            opacity 1 !important
 
-    .nav-initial
-        background-color unquote('rgb(var(--tint-rgb))')
+        .nav-initial
+            background-color unquote('rgb(var(--tint-rgb))')

@@ -1,0 +1,185 @@
+// Parts catalogue
+.parts-card
+    --badge-size: unquote('clamp(44px, 5vw, 72px)')
+    --part-warning: unquote('rgba(255, 137, 76, 1)')
+    margin-top 3rem
+    padding var(--panel-padding)
+
+    > output
+        display block
+        padding spacing-md spacing-md 0
+
+    button, select, summary
+        cursor pointer
+
+    button, select, input
+        box-sizing border-box
+        min-height input-height
+        border-radius radius-md
+
+    input, .sort-direction
+        color var(--text-primary)
+        background var(--form-field)
+        border 1px solid var(--border-nav)
+        padding-inline spacing-sm
+
+    .sort-direction
+        width input-height
+
+    button[aria-pressed='true']
+        border-color var(--accent)
+        color var(--accent)
+        background unquote('rgba(var(--tint-rgb), 0.15)')
+
+    :focus-visible
+        outline 2px solid var(--input-focus)
+        outline-offset 2px
+
+:root[data-theme='light'] .parts-card
+    --part-warning: unquote('rgba(156, 60, 12, 1)')
+
+.parts-toolbar
+    display flex
+    justify-content space-between
+    align-items center
+    flex-wrap wrap
+    gap spacing-sm
+    padding 0 spacing-md //spacing-md
+
+    label
+        display flex
+        align-items center
+        gap spacing-sm
+
+    .select-field
+        min-width 7rem
+
+    @media screen and (max-width: 420px)
+        padding-inline 0
+
+        label
+            flex 1
+
+        .select-field
+            flex 1
+            min-width 0
+
+.parts-table
+    width 100%
+    border-spacing 0
+    border-collapse separate
+    table-layout fixed
+
+    th, td
+        padding spacing-md
+
+    thead th
+        border-bottom 1px solid var(--border-nav)
+
+    thead th:last-child
+        width 10rem
+
+    thead .part-price
+        width 12rem
+
+    thead .part-meta
+        margin-left unquote('calc(var(--badge-size) + 1rem)')
+
+    // Each group includes the primary part and any alternatives.
+    tbody
+        clip-path unquote('inset(5px 0 round %s)' % radius-lg)
+
+    .part-row:not(.related-part)
+        background-color var(--part-group-bg)
+
+        &:hover
+            background-color var(--part-row-hover)
+
+    .related-note
+        //background-color unquote('rgba(var(--tint-rgb), 0.1)')
+        padding-block 10px
+
+        strong
+            background-color unquote('rgba(var(--tint-rgb), 0.12)')
+            border-radius 20px
+            padding 3px 12px
+
+.part-info, .part-order
+    display flex
+    align-items center
+    gap spacing-md
+
+.part-info > div
+    flex 1
+    min-width 0
+
+.part-meta
+    display grid
+    grid-template-columns 2fr 1fr 1fr
+    gap spacing-sm
+
+.part-badge
+    background-color var(--part-badge-bg)
+
+.part-order
+    gap spacing-sm
+
+    input
+        width 4.5rem
+
+.part-price small
+    display block
+    margin-top 4px
+
+.related-note > div
+    display flex
+    justify-content space-between
+    flex-wrap wrap
+    gap spacing-sm
+
+    details
+        max-width 44ch
+
+    .suitability
+        color var(--accent)
+
+@media screen and (max-width: 959.98px)
+    .parts-table
+        display block
+
+        thead
+            display none
+
+        tbody, .related-note, tr
+            display block
+
+        tbody
+            padding-block 6px
+
+        .part-row
+            display grid
+            grid-template-columns 1fr auto
+            align-items center
+            gap spacing-md
+            padding spacing-md
+
+            th, td
+                padding 0
+
+            th
+                grid-column 1 / -1
+
+        .part-meta
+            display flex
+            flex-wrap wrap
+            column-gap spacing-md
+            row-gap 0
+
+        .part-price::before
+            content 'Price (ex GST)'
+            display block
+            color var(--text-secondary)
+
+@media screen and (max-width: 479.98px)
+    .parts-table .part-row
+        grid-template-columns minmax(0, 1fr)

@@ -21,6 +21,11 @@
         :root[data-theme='light'] &.tint-light-{alpha}
             background-color unquote('rgba(var(--tint-rgb), ' + (alpha / 100) + ')')
 
+        &.tint-secondary-{alpha},
+        :root:not([data-theme='light']) &.tint-secondary-dark-{alpha},
+        :root[data-theme='light'] &.tint-secondary-light-{alpha}
+            background-color unquote('rgba(var(--tint-secondary-rgb), ' + (alpha / 100) + ')')
+
 for percent in range(10, 90, 5)
     .op-{percent},
     :root:not([data-theme='light']) .op-dark-{percent},

@@ -9,11 +9,20 @@ document.addEventListener('includes-ready', () => {
     const desktopNav = search.parentElement;
     const mobile = window.matchMedia('(max-width: 767.98px)');
 
+    const account = desktopNav.querySelector('.account-nav');
+    function placeAccount() {
+        if (!account) return;
+        if (mobile.matches) toggle.before(account);
+        else desktopNav.append(account);
+    }
+    placeAccount();
+    mobile.addEventListener('change', placeAccount);
+
     // Move the existing controls so their values and event listeners stay intact.
     function restoreLayout() {
         if (menu.open || sidebar.parentElement !== menu) return;
         menu.after(sidebar);
-        desktopNav.append(search);
+        desktopNav.prepend(search);
         toggle.setAttribute('aria-expanded', 'false');
         document.documentElement.classList.remove('menu-open');
     }
