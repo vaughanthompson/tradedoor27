@@ -60,7 +60,22 @@ Use these WebP export sizes to match the [earthmoving assets](images/banners/eve
 
 **Hero banners** use all four sizes. In `<picture>`, list the `<source>` elements in descending order (`xl`, `l`, `t`) followed by the `m` fallback `<img>`. **Teasers** use only the `t` source and `m` fallback, including in [sliders](test/test-banner-slider.html).
 
-For separate light and dark artwork, export a matching pair at each size, such as `bg-light-t.webp` and `bg-dark-t.webp`. Set `data-light` and `data-dark` on each source and fallback. This gives eight files for a hero or four for a standalone teaser. Teasers can reuse the hero’s mobile and tablet files if the crops work.
+### Asset folders and filenames
+
+**Use the containing folder name to distinguish each banner or teaser instance.** Keep filenames consistent across folders. For example, two banners in the same campaign could use `images/banners/2027/01-summer-sale/parts/bg-m.webp` and `images/banners/2027/01-summer-sale/service/bg-m.webp`. Keep all sizes and theme variants for each instance together in its folder.
+
+Replace `{size}` with `m`, `t`, `l` or `xl` from the table above.
+
+| Artwork | Filename pattern | Mobile example |
+| --- | --- | --- |
+| Shared by both themes | `bg-{size}.webp` | `bg-m.webp` |
+| Light theme | `bg-light-{size}.webp` | `bg-light-m.webp` |
+| Dark theme | `bg-dark-{size}.webp` | `bg-dark-m.webp` |
+
+- **Shared artwork** uses `srcset` on each `<source>` and `src` on the fallback `<img>`. Export four files for a hero or two for a teaser.
+- **Theme-specific artwork** uses `data-light` and `data-dark` on each `<source>` and the fallback `<img>` inside `background-layer`. [theme.js](js/theme.js) selects the matching file. Export eight files for a hero or four for a teaser. The themed pair covers both modes, so omit the shared file for that size.
+
+A teaser reusing the same artwork can reference the hero folder’s mobile and tablet files directly if both crops work.
 
 **Check the crop.** The background uses `object-fit: cover` and centres the image by default. A wide teaser can crop much of a portrait image’s top and bottom. Keep the subject near the centre, put headings and calls to action in `banner-copy`, and check both the single-column and multi-column layouts. Adjust the focal point on the host with `style="--bg-position: center 35%"` if needed.
 
