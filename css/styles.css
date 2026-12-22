@@ -1581,6 +1581,9 @@ html:has(> body.sidebar-dashboard) {
 :root[data-theme='dark'] .equipment-sidebar {
   --nav-icon-opacity: 20%;
 }
+:root[data-theme='dark'] .equipment-sidebar .sidebar-link:not(.activeLink):not(:hover):not(:focus-visible) {
+  color: rgba(255,255,255,0.6);
+}
 .nav-initial {
   background-color: var(--text-primary);
   color: var(--bg-primary);

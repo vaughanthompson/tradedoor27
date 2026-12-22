@@ -152,10 +152,58 @@ See [the component playground](test/test-component-playground.html) for full for
 
 ## Navigation
 
-- Put `sidebar-dashboard` on the body of a sidebar page. Add `dark-header` to keep the top navigation and logo panel dark in both themes.
-- `nav-initial` creates a circular letter badge. Use `part-badge` in the parts table. Add `badge-image` and a background image to replace the visible letter.
-- `activeLink` highlights a navigation link from 768px up. The sidebar script sets it and `aria-current` automatically.
-- `theme-picker` styles the appearance controls. Use the [shared theme picker](includes/theme-picker.html) for the required radio buttons and data attributes.
+Put `sidebar-dashboard` on the body. Follow the [sidebar example](test/test-banner-sidebar.html) for include and script order. Serve pages over HTTP so the HTML partials can load.
+
+Add `dark-header` to the body to keep the top navigation and logo panel dark in both themes. To request a matching toolbar in supporting browsers, add `<meta name="theme-color" content="#020202">` to the head as in the [dark header example](test/test-banner-sidebar-dark-header.html). This leaves the page theme under the visitor’s control.
+
+### Sidebar links
+
+Add links inside `#equipment-links` in [sidebar.html](includes/sidebar.html). Give each link an accessible name that still works when the sidebar collapses. Replace the example fragment and hint with the destination and description for your link.
+
+```html
+<a class="sidebar-link" href="#tools-resources" aria-label="Tools &amp; resources"
+   data-hint="Find guides and tools for your machines.">
+    <span class="nav-initial nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 7a6 6 0 0 1-7.8 7.8l-6.5 6.5a2.8 2.8 0 0 1-4-4l6.5-6.5A6 6 0 0 1 17 3l-4 4 4 4Z"/>
+        </svg>
+    </span>
+    <span class="nav-label">Tools &amp; resources</span>
+</a>
+```
+
+- `nav-initial nav-icon` centres a 20px icon in a 36px circle. Adjust `--nav-icon-opacity` in [layout.styl](stylus/layout.styl) for the background only. It defaults to 10% in light mode and 20% in dark mode. The `op-*` classes also fade the icon.
+- [sidebar.js](js/sidebar.js) sets `activeLink` and `aria-current` by matching the path and fragment. With no fragment it uses the body ID, so `<body id="overview" class="sidebar-dashboard">` selects `#overview` on initial load.
+- From 768px, hover and keyboard focus share the active colours. Reserve space for the chevron only when expanded so the icons stay centred when collapsed.
+- For a raised label, keep `nav-new` inside `nav-label nav-with-badge` so it can wrap and hides with the text. Include “new” in the link’s accessible name.
+
+```html
+<span class="nav-label nav-with-badge">My machines <span class="nav-new">New!</span></span>
+```
+
+### Appearance and hints
+
+Keep the [shared theme picker](includes/theme-picker.html) and `hint-switch` together in `sidebar-settings`. The switch uses `#show-hints` and the shared tooltip uses `#sidebar-hint`. Hints default to on and the browser saves the choice under `sidebarHints`.
+
+Add `data-hint` to a sidebar link or a company dropdown link to show a sentence on hover or keyboard focus. Omit it to skip the hint. Avoid a duplicate `title` tooltip. Active links and the company heading have no hints. Below 768px the switch and tooltips are disabled while the theme picker remains available.
+
+### Account menu and notifications
+
+Add profile links inside `.profile .account-panel` in [account-nav.html](includes/account-nav.html), before Sign out. For each sample notification, copy the following structure into `.notifications .account-panel` above Notification settings.
+
+```html
+<p class="notification-message">
+    <strong>Parts team</strong><br>
+    We’ve found an alternative rubber track<span hidden> for your VIO20.</span><button type="button" aria-expanded="false">... Read more</button>
+</p>
+```
+
+[account-nav.js](js/account-nav.js) counts these messages and updates both the visible label and accessible name of the `#message-centre` link. Keep that exact fragment or update the script selector when changing the destination. Opening the bell clears `notification-dot`. Expanding a message reduces the unread count once. Both demo states reset on reload.
+
+### Letter and image badges
+
+`nav-initial` creates a circular letter badge. Use `part-badge` in the parts table. Add `badge-image` and a background image to replace the visible letter.
 
 ```html
 <span class="nav-initial op-dark-30 op-light-20" aria-hidden="true">S</span>
@@ -163,7 +211,7 @@ See [the component playground](test/test-component-playground.html) for full for
       style="background-image: url('/images/avatar-tom.svg')">S</span>
 ```
 
-Keep an accessible name on the parent link or button when hiding its badge from screen readers. See the [sidebar](test/test-banner-sidebar.html) and [dark header](test/test-banner-sidebar-dark-header.html) for include and script order. Serve pages over HTTP so the HTML partials can load.
+Keep an accessible name on the parent link or button when hiding its badge from screen readers.
 
 ## Sliders
 
@@ -178,6 +226,7 @@ Load [Splide core CSS](css/vendor/splide-core.min.css) before the main styleshee
 | Banner positions, containers and dashboard spacing | [layout.styl](stylus/layout.styl) |
 | Text alignment, font sizes and line lengths | [typo.styl](stylus/typo.styl) |
 | Colours and theme values | [themes.styl](stylus/themes.styl) |
+| Sidebar colours, collapsed layout and hints | [default.styl](stylus/default.styl), [responsive.styl](stylus/responsive.styl) and [misc.styl](stylus/misc.styl) |
 | Tint and opacity generators | [misc.styl](stylus/misc.styl) |
 | Breakpoints and spacing | [variables.styl](stylus/variables.styl) and [responsive.styl](stylus/responsive.styl) |
 | Buttons, inputs, table and carousel | [forms.styl](stylus/forms.styl), [parts.styl](stylus/parts.styl) and [slider.styl](stylus/slider.styl) |
