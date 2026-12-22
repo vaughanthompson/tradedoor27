@@ -784,6 +784,11 @@ h6 {
 .account-nav a {
   text-decoration: none;
 }
+.sidebar-last-login {
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.3333;
+}
 .company-nav {
   font-size: 1rem;
   line-height: 1.25;
@@ -1758,8 +1763,13 @@ details[open] > summary .account-chevron {
 .notifications .account-panel a {
   border-top: 1px solid var(--border-primary);
 }
+.sidebar-last-login {
+  opacity: 0.75;
+}
+.sidebar-last-login time {
+  display: inline-block;
+}
 .company-nav {
-  margin-top: 32px;
   margin-bottom: -16px;
   --company-padding: min(10px, var(--sidebar-inset));
   margin-inline: calc(-1 * var(--company-padding));
@@ -2746,7 +2756,11 @@ html.menu-open {
   .sidebar-dashboard.sidebar-collapsed .sidebar-header {
     padding-inline: 22px 12px;
   }
+  .sidebar-dashboard.sidebar-collapsed .sidebar-last-login {
+    display: none;
+  }
   .sidebar-dashboard.sidebar-collapsed .company-nav {
+    margin-top: 32px;
     -webkit-align-self: center;
     -ms-grid-row-align: center;
         align-self: center;

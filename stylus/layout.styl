@@ -445,9 +445,13 @@ details[open] > summary .account-chevron
         a
             border-top 1px solid var(--border-primary)
 
+.sidebar-last-login
+    opacity 0.75
+
+    time
+        display inline-block
+
 .company-nav
-    // Move the sidebar gap below the company menu to the top.
-    margin-top spacing-lg
     margin-bottom -(spacing-md)
     --company-padding: unquote('min(10px, var(--sidebar-inset))')
     margin-inline unquote('calc(-1 * var(--company-padding))')
