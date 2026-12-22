@@ -17,19 +17,32 @@
         min-height input-height
         border-radius radius-md
 
-    input, .sort-direction
+    input
         color var(--text-primary)
         background var(--form-field)
         border 1px solid var(--border-nav)
         padding-inline spacing-sm
 
-    .sort-direction
-        width input-height
+    .parts-toolbar > [role='group']
+        display flex
+        gap spacing-sm
+        flex-shrink 0
 
-    button[aria-pressed='true']
-        border-color var(--accent)
-        color var(--accent)
-        background unquote('rgba(var(--tint-rgb), 0.15)')
+    .sort-direction
+        display grid
+        place-items center
+        border 0
+        background white
+        color unquote('rgba(var(--tint-rgb), 1)')
+        width 32px
+        height 32px
+        min-height 0
+        padding 0
+        border-radius 50%
+
+        &[aria-pressed='true']
+            color white
+            background unquote('rgba(var(--tint-rgb), 1)')
 
     :focus-visible
         outline 2px solid var(--input-focus)
