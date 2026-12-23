@@ -205,16 +205,44 @@ Replace only the backdrop `<img>` in the first `background-layer` with the appro
 </picture>
 ```
 
-**Themed artwork** uses eight files in total when you add `bg-light-mobile.svg` and `bg-dark-mobile.svg`.
+### Full themed example with a mobile backdrop
+
+This version uses **eight files** in one banner folder. The [comparison demo folder](images/banners/evergreen/excavator-comparison) contains six. Add `bg-light-mobile.svg` and `bg-dark-mobile.svg` before using the example below.
+
+| Layer | Viewport | Light theme | Dark theme |
+| --- | --- | --- | --- |
+| Backdrop | 768px and above | `bg-light.svg` | `bg-dark.svg` |
+| Backdrop | Below 768px | `bg-light-mobile.svg` | `bg-dark-mobile.svg` |
+| Foreground | 768px and above | `banner-light-wide.webp` | `banner-dark-wide.webp` |
+| Foreground | Below 768px | `banner-light-mobile.webp` | `banner-dark-mobile.webp` |
+
+Load `/js/theme.js` and `/css/styles.css` in the document head. Place this block inside `main`. Both layers switch at 768px. The backdrop fills the frame with `cover`, while the foreground uses `contain` to keep the full design visible.
 
 ```html
-<picture>
-    <source media="(min-width: 768px)"
-            data-light="/images/banners/evergreen/excavator-comparison/bg-light.svg"
-            data-dark="/images/banners/evergreen/excavator-comparison/bg-dark.svg">
-    <img data-light="/images/banners/evergreen/excavator-comparison/bg-light-mobile.svg"
-         data-dark="/images/banners/evergreen/excavator-comparison/bg-dark-mobile.svg" alt="">
-</picture>
+<div class="teaser-section hero-row">
+    <a class="banner bg-host banner--artwork" href="/excavator-guide.html#comparison">
+        <div class="background-layer" aria-hidden="true">
+            <picture>
+                <source media="(min-width: 768px)"
+                        data-light="/images/banners/evergreen/excavator-comparison/bg-light.svg"
+                        data-dark="/images/banners/evergreen/excavator-comparison/bg-dark.svg">
+                <img data-light="/images/banners/evergreen/excavator-comparison/bg-light-mobile.svg"
+                     data-dark="/images/banners/evergreen/excavator-comparison/bg-dark-mobile.svg" alt="">
+            </picture>
+            <div class="grain-bg"></div>
+        </div>
+        <div class="background-layer background-layer--contain">
+            <picture>
+                <source media="(min-width: 768px)"
+                        data-light="/images/banners/evergreen/excavator-comparison/banner-light-wide.webp"
+                        data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-wide.webp">
+                <img data-light="/images/banners/evergreen/excavator-comparison/banner-light-mobile.webp"
+                     data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-mobile.webp"
+                     alt="Compare excavators. Open the model comparison guide.">
+            </picture>
+        </div>
+    </a>
+</div>
 ```
 
 ## Two-layer teasers
