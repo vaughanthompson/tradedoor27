@@ -1,6 +1,6 @@
 # TradeDoor HTML class reference
 
-[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Two-layer banners](#two-layer-banners) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
+[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Two-layer banners](#two-layer-banners) · [Two-layer teasers](#two-layer-teasers) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
 
 Use the class names as written, without a leading dot. Load the shared stylesheet on each page. For themes and images with `data-light` and `data-dark`, put these lines in the document head. Dark is the default unless the visitor has a saved preference.
 
@@ -215,6 +215,41 @@ Replace only the backdrop `<img>` in the first `background-layer` with the appro
     <img data-light="/images/banners/evergreen/excavator-comparison/bg-light-mobile.svg"
          data-dark="/images/banners/evergreen/excavator-comparison/bg-dark-mobile.svg" alt="">
 </picture>
+```
+
+## Two-layer teasers
+
+The second row of the [teaser-width demo](test/test-banner-teaser-width.html) uses the same two layers as the image banners in a standard `teaser-grid`. Use **only `m` and `t`** for each layer. The `t` files serve tablet and desktop, including large screens. No `l` or `xl` exports are needed.
+
+| Viewport | Backdrop (cover) | Transparent foreground (contain) |
+| --- | --- | --- |
+| Below 768px | `bg-m.svg` · 900 × 1800 | `banner-m.svg` · 900 × 720 |
+| 768px and above | `bg-t.svg` · 1536 × 2048 | `banner-t.svg` · 900 × 900 |
+
+These are the demo SVG viewBox sizes, width × height. For photographic artwork, export WebP at the corresponding pixel sizes and update the extensions. Preserve transparency on the foreground. The backdrop uses the existing teaser image sizes and may crop heavily. Keep all essential detail, lettering and arrows in the foreground.
+
+1. Create a separate folder per card with four shared files, as in [Machine size](images/banners/evergreen/teaser-machine-size). For themed artwork, supply light and dark versions of each file and use `data-light` and `data-dark` on both layers as in the [themed banner](#themed-two-layer-example). Keep the `m` and `t` suffixes.
+2. Append three links after the first three children of the existing `teaser-grid`. Copy the example link once per card, changing its destination, folder and descriptive `alt`. The grid stacks the cards on mobile.
+3. Keep both `teaser` and `banner--artwork` on each link. The card follows the standard teaser minimum height of `clamp(18rem, 30vw, 28rem)`. The foreground stays centred even on the first and last cards. Check legibility at 768px, where three cards share the available width.
+
+### Example teaser link
+
+```html
+<a class="banner teaser bg-host banner--artwork" href="/excavator-guide.html#machine-size">
+    <div class="background-layer" aria-hidden="true">
+        <picture>
+            <source media="(min-width: 768px)" srcset="/images/banners/evergreen/teaser-machine-size/bg-t.svg">
+            <img src="/images/banners/evergreen/teaser-machine-size/bg-m.svg" alt="">
+        </picture>
+        <div class="grain-bg"></div>
+    </div>
+    <div class="background-layer background-layer--contain">
+        <picture>
+            <source media="(min-width: 768px)" srcset="/images/banners/evergreen/teaser-machine-size/banner-t.svg">
+            <img src="/images/banners/evergreen/teaser-machine-size/banner-m.svg" alt="Machine size. Check site access.">
+        </picture>
+    </div>
+</a>
 ```
 
 ## Layout

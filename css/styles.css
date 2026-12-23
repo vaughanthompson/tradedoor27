@@ -1440,6 +1440,12 @@ body > .background-layer:not(.scroll) {
 .banner.teaser:last-child {
   --bg-position: right center;
 }
+.banner.teaser.banner--artwork {
+  aspect-ratio: auto;
+}
+.banner.teaser.banner--artwork .background-layer--contain {
+  --bg-position: center;
+}
 .brand {
   display: -webkit-box;
   display: -ms-flexbox;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720">
+  <g transform="translate(450 260) scale(1)" color="#ffcb71" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-129-67l149-53 84 205-131 50q-66 18-97-45t-5-157Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M20-120q-31 120 24 184 24 24 60 21l97-23-74-28-65-136Z M-130-67l43 20L20-88M-87-47q-12 107 57 179M-124 90 13 43M-78-86l-7-42 68-23 18 38"/>
+    <path stroke="white" d="M-20 136l37 16 23-9-30-16m25-10 37 16 23-9-30-16m25-10 37 16 23-9-30-16"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif">
+    <text x="450" y="560" font-size="84" font-weight="700" letter-spacing="-3" fill="white">Attachments</text>
+    <text x="410" y="647" font-size="50" fill="#ffcb71">Choose the right tool</text>
+  </g>
+  <path d="M692 629h54m-20-20 20 20-20 20" fill="none" stroke="#ffcb71" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

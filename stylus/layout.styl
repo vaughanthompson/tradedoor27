@@ -172,6 +172,13 @@ body > .background-layer:not(.scroll)
     &:last-child
         --bg-position: right center
 
+    // Keep the grid's teaser height instead of the hero artwork ratio.
+    &.banner--artwork
+        aspect-ratio auto
+
+        .background-layer--contain
+            --bg-position: center
+
 // Shared sidebar and mobile branding
 .brand
     display flex
