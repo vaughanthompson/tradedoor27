@@ -37,30 +37,39 @@
 
     <main>
         <div class="teaser-section hero-row">
-            <a class="banner bg-host" href="/excavator-guide.html">
-                <div class="banner-copy">
-                    <h1>Earthmoving equipment</h1>
-                    <p>Compare excavator sizes, working ranges and attachments for your next earthworks project.</p>
-                    <span>Explore the excavator guide <span aria-hidden="true">→</span></span>
-                </div>
-
-                <div class="background-layer op-50" aria-hidden="true">
-                    <picture class="op-70">
-                        <source media="(min-width: 1801px)"
-                                data-light="/images/banners/evergreen/earthmoving/bg-light-xl.webp"
-                                data-dark="/images/banners/evergreen/earthmoving/bg-dark-xl.webp">
-                        <source media="(min-width: 1200px)"
-                                data-light="/images/banners/evergreen/earthmoving/bg-light-l.webp"
-                                data-dark="/images/banners/evergreen/earthmoving/bg-dark-l.webp">
-                        <source media="(min-width: 768px)"
-                                data-light="/images/banners/evergreen/earthmoving/bg-light-t.webp"
-                                data-dark="/images/banners/evergreen/earthmoving/bg-dark-t.webp">
-                        <img
-                             data-light="/images/banners/evergreen/earthmoving/bg-light-m.webp"
-                             data-dark="/images/banners/evergreen/earthmoving/bg-dark-m.webp" alt="">
-                    </picture>
+            <a class="banner bg-host banner--artwork" href="/excavator-guide.html">
+                <div class="background-layer" aria-hidden="true">
+                    <img src="/images/banners/evergreen/excavator-guide/bg.svg" alt="">
                     <div class="grain-bg"></div>
-                    <div class="tint tint-dark-10 tint-light-10"></div>
+                </div>
+                <div class="background-layer background-layer--contain">
+                    <picture>
+                        <source media="(min-width: 768px)"
+                                srcset="/images/banners/evergreen/excavator-guide/banner-wide.webp">
+                        <img src="/images/banners/evergreen/excavator-guide/banner-mobile.webp"
+                             alt="Find the right excavator. Explore the equipment guide.">
+                    </picture>
+                </div>
+            </a>
+        </div>
+
+        <!-- Both layers follow the appearance picker. -->
+        <div class="teaser-section hero-row">
+            <a class="banner bg-host banner--artwork" href="/excavator-guide.html#comparison">
+                <div class="background-layer" aria-hidden="true">
+                    <img data-light="/images/banners/evergreen/excavator-comparison/bg-light.svg"
+                         data-dark="/images/banners/evergreen/excavator-comparison/bg-dark.svg" alt="">
+                    <div class="grain-bg"></div>
+                </div>
+                <div class="background-layer background-layer--contain">
+                    <picture>
+                        <source media="(min-width: 768px)"
+                                data-light="/images/banners/evergreen/excavator-comparison/banner-light-wide.webp"
+                                data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-wide.webp">
+                        <img data-light="/images/banners/evergreen/excavator-comparison/banner-light-mobile.webp"
+                             data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-mobile.webp"
+                             alt="Compare excavators. Open the model comparison guide.">
+                    </picture>
                 </div>
             </a>
         </div>

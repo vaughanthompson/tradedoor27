@@ -37,6 +37,10 @@
         object-fit cover
         object-position var(--bg-position, center)
 
+.background-layer--contain
+    > img, > picture > img
+        object-fit contain
+
 body > .background-layer:not(.scroll)
     position fixed
 
@@ -77,6 +81,15 @@ body > .background-layer:not(.scroll)
         outline 3px solid var(--accent)
         outline-offset -4px
 
+
+// Both layers are absolute, so reserve space for the campaign artwork.
+.banner.banner--artwork
+    min-height 0
+    padding 0
+    aspect-ratio 5 / 7
+
+    @media screen and (min-width: tablet-start)
+        aspect-ratio 9 / 4
 
 // Combine one width, one horizontal position and one vertical position.
 .banner .banner-copy

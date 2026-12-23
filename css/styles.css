@@ -1267,6 +1267,11 @@ h6 {
   -o-object-position: var(--bg-position, center);
      object-position: var(--bg-position, center);
 }
+.background-layer--contain > img,
+.background-layer--contain > picture > img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
 body > .background-layer:not(.scroll) {
   position: fixed;
 }
@@ -1324,6 +1329,16 @@ body > .background-layer:not(.scroll) {
 .banner:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: -4px;
+}
+.banner.banner--artwork {
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 5/7;
+}
+@media screen and (min-width: 768px) {
+  .banner.banner--artwork {
+    aspect-ratio: 9/4;
+  }
 }
 .banner .banner-copy.banner-copy--narrow {
   width: clamp(min(22rem, 100%), 50%, 100%);

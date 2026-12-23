@@ -1,6 +1,6 @@
 # TradeDoor HTML class reference
 
-[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
+[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Two-layer banners](#two-layer-banners) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
 
 Use the class names as written, without a leading dot. Load the shared stylesheet on each page. For themes and images with `data-light` and `data-dark`, put these lines in the document head. Dark is the default unless the visitor has a saved preference.
 
@@ -49,7 +49,7 @@ See [responsive picture sources](test/test-banner.html), [a hero aligned with th
 
 ## Banner and teaser image sizes
 
-Use these WebP export sizes to match the [earthmoving assets](images/banners/evergreen/earthmoving) and the responsive templates. Dimensions are **width × height in pixels**. The browser selects the file by viewport width, even when a sidebar or slider reduces the space available for the image.
+For banners with HTML copy, use these WebP export sizes to match the [earthmoving assets](images/banners/evergreen/earthmoving) and the responsive templates. Dimensions are **width × height in pixels**. The browser selects the file by viewport width, even when a sidebar or slider reduces the space available for the image.
 
 | File suffix | Export size | Aspect ratio | Hero banner viewport | Teaser viewport |
 | --- | ---: | ---: | --- | --- |
@@ -120,6 +120,75 @@ Place this inside a hero’s `banner bg-host` link and load [theme.js](js/theme.
 For a themed teaser, keep the 768px source and the fallback image, including both theme attributes on each. When adapting this example, change the folder in all light and dark paths together.
 
 **Check the crop.** The background uses `object-fit: cover` and centres the image by default. A wide teaser can crop much of a portrait image’s top and bottom. Keep the subject near the centre, put headings and calls to action in `banner-copy`, and check both the single-column and multi-column layouts. Adjust the focal point on the host with `style="--bg-position: center 35%"` if needed.
+
+## Two-layer banners
+
+Use `banner bg-host banner--artwork` when the headline, product and call to action are part of the image. See both versions on the [teaser-width demo](test/test-banner-teaser-width.html). The first banner stays the same across themes. The second changes both layers with the appearance picker.
+
+### Image requirements
+
+Use these export sizes for the two-layer examples. The foreground needs separate portrait and landscape compositions. Each theme uses one scalable backdrop across both layouts.
+
+| Layer | Viewport | Export size (width × height) | Format | Behaviour |
+| --- | --- | --- | --- | --- |
+| Backdrop | All widths | 1600 × 1000 viewBox (8∶5) | SVG | `cover` fills the frame and may crop the edges. |
+| Mobile foreground | Below 768px | 1200 × 1680 px (5∶7) | Transparent WebP | `contain` shows the complete portrait design. |
+| Wide foreground | 768px and above | 2700 × 1200 px (9∶4) | Transparent WebP | `contain` shows the complete landscape design. |
+
+1. Give each banner its own [asset folder](#asset-folders-and-filenames). Keep the filenames shown below and change the folder path throughout the example.
+2. Put decorative textures and colour in the backdrop. Export the foreground with transparency so the backdrop shows through. Leave space inside the artwork for the rounded corners. Check that the headline and action are legible at phone width.
+3. Copy the appropriate example into `main`. The `teaser-section hero-row` wrapper aligns the banner with the teaser grid. Keep the decorative `background-layer` first. The second layer uses `background-layer--contain` in place of `banner-copy`.
+4. Update the link destination and foreground `alt` to convey the headline and action. Keep the backdrop hidden from assistive technology. The entire banner is one link, including any button drawn in the artwork.
+5. Preview both sides of the 768px breakpoint and switch themes. The frame ratios in [layout.styl](stylus/layout.styl) match the exports. Other ratios leave more backdrop visible around the contained image.
+
+### Shared two-layer example
+
+Supply **three files** in the [guide folder](images/banners/evergreen/excavator-guide). Use standard `src` and `srcset` attributes so both themes display the same artwork.
+
+```html
+<div class="teaser-section hero-row">
+    <a class="banner bg-host banner--artwork" href="/excavator-guide.html">
+        <div class="background-layer" aria-hidden="true">
+            <img src="/images/banners/evergreen/excavator-guide/bg.svg" alt="">
+            <div class="grain-bg"></div>
+        </div>
+        <div class="background-layer background-layer--contain">
+            <picture>
+                <source media="(min-width: 768px)"
+                        srcset="/images/banners/evergreen/excavator-guide/banner-wide.webp">
+                <img src="/images/banners/evergreen/excavator-guide/banner-mobile.webp"
+                     alt="Find the right excavator. Explore the equipment guide.">
+            </picture>
+        </div>
+    </a>
+</div>
+```
+
+### Themed two-layer example
+
+Supply **six files** in the [comparison folder](images/banners/evergreen/excavator-comparison), one light and one dark version of each asset. Load `/js/theme.js` in the document head as shown [above](#tradedoor-html-class-reference). Set both `data-light` and `data-dark` on the backdrop, wide source and mobile fallback. Keep the dimensions and message consistent across each pair.
+
+```html
+<div class="teaser-section hero-row">
+    <a class="banner bg-host banner--artwork" href="/excavator-guide.html#comparison">
+        <div class="background-layer" aria-hidden="true">
+            <img data-light="/images/banners/evergreen/excavator-comparison/bg-light.svg"
+                 data-dark="/images/banners/evergreen/excavator-comparison/bg-dark.svg" alt="">
+            <div class="grain-bg"></div>
+        </div>
+        <div class="background-layer background-layer--contain">
+            <picture>
+                <source media="(min-width: 768px)"
+                        data-light="/images/banners/evergreen/excavator-comparison/banner-light-wide.webp"
+                        data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-wide.webp">
+                <img data-light="/images/banners/evergreen/excavator-comparison/banner-light-mobile.webp"
+                     data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-mobile.webp"
+                     alt="Compare excavators. Open the model comparison guide.">
+            </picture>
+        </div>
+    </a>
+</div>
+```
 
 ## Layout
 
