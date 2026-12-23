@@ -1,6 +1,6 @@
 # TradeDoor HTML class reference
 
-[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Two-layer banners](#two-layer-banners) · [Two-layer teasers](#two-layer-teasers) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
+[Banner copy](#banner-copy) · [Image sizes](#banner-and-teaser-image-sizes) · [Two-layer banners](#two-layer-banners) · [Three-layer banners](#three-layer-banners) · [Two-layer teasers](#two-layer-teasers) · [Layout](#layout) · [Typography](#typography) · [Backgrounds](#backgrounds) · [Visibility](#visibility) · [Buttons and forms](#buttons-and-forms) · [Navigation](#navigation) · [Sliders](#sliders)
 
 Use the class names as written, without a leading dot. Load the shared stylesheet on each page. For themes and images with `data-light` and `data-dark`, put these lines in the document head. Dark is the default unless the visitor has a saved preference.
 
@@ -142,6 +142,19 @@ Use these export sizes for the two-layer examples. The foreground needs separate
 4. Update the link destination and foreground `alt` to convey the headline and action. Keep the backdrop hidden from assistive technology. The entire banner is one link, including any button drawn in the artwork.
 5. Preview both sides of the 768px breakpoint and switch themes. The frame ratios in [layout.styl](stylus/layout.styl) match the exports. Other ratios leave more backdrop visible around the contained image.
 
+### Bottom-aligned artwork
+
+Add `background-layer--bottom` to the contained foreground layer of a hero or teaser to keep the image horizontally centred and flush with the bottom. Leave the backdrop unchanged. See the [dark header example](test/test-banner-sidebar-dark-header.html).
+
+```html
+<div class="background-layer background-layer--contain background-layer--bottom">
+    <img src="/images/banners/evergreen/excavator-comparison/banner-light-wide.webp"
+         alt="Compare excavators. Open the model comparison guide.">
+</div>
+```
+
+The same classes work with a responsive `<picture>`. When the frame is taller than the fitted image, the extra space sits above the artwork. When the aspect ratios match, alignment has no visible effect. Export the subject right to the bottom edge of the image canvas because transparent padding remains visible as a gap.
+
 ### Shared two-layer example
 
 For a single backdrop at all widths, supply **three files** in the [guide folder](images/banners/evergreen/excavator-guide). Use standard `src` and `srcset` attributes so both themes display the same artwork.
@@ -239,6 +252,60 @@ Load `/js/theme.js` and `/css/styles.css` in the document head. Place this block
                 <img data-light="/images/banners/evergreen/excavator-comparison/banner-light-mobile.webp"
                      data-dark="/images/banners/evergreen/excavator-comparison/banner-dark-mobile.webp"
                      alt="Compare excavators. Open the model comparison guide.">
+            </picture>
+        </div>
+    </a>
+</div>
+```
+
+## Three-layer banners
+
+Use the third hero on the [teaser-width page](test/test-banner-teaser-width.html) when the subject must touch the bottom while the headline and call to action keep their own position. Use `banner--layered` to identify the three-layer variant. It inherits the same frame dimensions as the other `banner--artwork` heroes.
+
+### Artwork and placement
+
+| Layer in HTML order | Below 768px | 768px and above | Fit and position |
+| --- | --- | --- | --- |
+| Decorative backdrop | 1200 × 1920 SVG | 1600 × 1000 SVG | `cover`, centred, edges may crop |
+| Headline and CTA | 1200 × 1680 SVG | 2700 × 1200 SVG | `contain`, centred canvas |
+| Subject cutout | 1200 × 1680 WebP | 2700 × 1200 WebP | `contain`, bottom centre |
+
+The [demo asset folder](images/banners/evergreen/servicing-packages) contains ten files. The backdrop and copy each have light and dark versions at both sizes. Both themes share the two transparent subject images.
+
+1. Design the copy and subject on **matching transparent canvases** for each breakpoint. Keep the blank areas when exporting so the two layers line up. Extend the subject to the bottom edge of its canvas.
+2. On wide screens, centre the copy vertically on the left and keep the subject on the right. On mobile, centre the text horizontally in the upper part of its canvas and place the subject below it. Leave enough clearance for the CTA.
+3. Keep the layers in the order shown. Only the subject gets `background-layer--bottom`. The frame matches the foreground canvases at 5∶7 on mobile and 9∶4 from 768px up.
+4. Load `/js/theme.js` and `/css/styles.css` in the head. Copy the block into `main`, then update the folder paths, destination and copy image’s `alt`. The entire banner is one link. Keep the other layers decorative.
+5. Check both themes and both sides of the 768px breakpoint. If you change the frame ratios in [layout.styl](stylus/layout.styl), check that the cutout still clears the text and CTA.
+
+### Complete three-layer example
+
+```html
+<div class="teaser-section hero-row">
+    <a class="banner bg-host banner--artwork banner--layered" href="/excavator-guide.html#comparison">
+        <div class="background-layer" aria-hidden="true">
+            <picture>
+                <source media="(min-width: 768px)"
+                        data-light="/images/banners/evergreen/servicing-packages/bg-light-default.svg"
+                        data-dark="/images/banners/evergreen/servicing-packages/bg-dark-default.svg">
+                <img data-light="/images/banners/evergreen/servicing-packages/bg-light-mob.svg"
+                     data-dark="/images/banners/evergreen/servicing-packages/bg-dark-mob.svg" alt="">
+            </picture>
+        </div>
+        <div class="background-layer background-layer--contain">
+            <picture>
+                <source media="(min-width: 768px)"
+                        data-light="/images/banners/evergreen/servicing-packages/copy-light-wide.svg"
+                        data-dark="/images/banners/evergreen/servicing-packages/copy-dark-wide.svg">
+                <img data-light="/images/banners/evergreen/servicing-packages/copy-light-mobile.svg"
+                     data-dark="/images/banners/evergreen/servicing-packages/copy-dark-mobile.svg"
+                     alt="Buying guide. Compare excavators. Compare models.">
+            </picture>
+        </div>
+        <div class="background-layer background-layer--contain background-layer--bottom" aria-hidden="true">
+            <picture>
+                <source media="(min-width: 768px)" srcset="/images/banners/evergreen/servicing-packages/subject-wide.webp">
+                <img src="/images/banners/evergreen/servicing-packages/subject-mobile.webp" alt="">
             </picture>
         </div>
     </a>
