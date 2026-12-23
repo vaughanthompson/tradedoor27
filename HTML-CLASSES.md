@@ -127,11 +127,12 @@ Use `banner bg-host banner--artwork` when the headline, product and call to acti
 
 ### Image requirements
 
-Use these export sizes for the two-layer examples. The foreground needs separate portrait and landscape compositions. Each theme uses one scalable backdrop across both layouts.
+Use these export sizes for the two-layer examples. The foreground needs separate portrait and landscape compositions. Start with one scalable backdrop per theme. If the portrait crop hides important detail or reduces contrast behind the text, add an [optional mobile backdrop](#optional-mobile-backdrop).
 
 | Layer | Viewport | Export size (width × height) | Format | Behaviour |
 | --- | --- | --- | --- | --- |
-| Backdrop | All widths | 1600 × 1000 viewBox (8∶5) | SVG | `cover` fills the frame and may crop the edges. |
+| Default backdrop | All widths, or 768px and above with a mobile backdrop | 1600 × 1000 viewBox (8∶5) | SVG | `cover` fills the frame and may crop the edges. |
+| Optional mobile backdrop | Below 768px | Recommended 1200 × 1680 viewBox (5∶7) | SVG | Matches the portrait frame for a predictable crop with `cover`. |
 | Mobile foreground | Below 768px | 1200 × 1680 px (5∶7) | Transparent WebP | `contain` shows the complete portrait design. |
 | Wide foreground | 768px and above | 2700 × 1200 px (9∶4) | Transparent WebP | `contain` shows the complete landscape design. |
 
@@ -143,7 +144,7 @@ Use these export sizes for the two-layer examples. The foreground needs separate
 
 ### Shared two-layer example
 
-Supply **three files** in the [guide folder](images/banners/evergreen/excavator-guide). Use standard `src` and `srcset` attributes so both themes display the same artwork.
+For a single backdrop at all widths, supply **three files** in the [guide folder](images/banners/evergreen/excavator-guide). Use standard `src` and `srcset` attributes so both themes display the same artwork.
 
 ```html
 <div class="teaser-section hero-row">
@@ -188,6 +189,32 @@ Supply **six files** in the [comparison folder](images/banners/evergreen/excavat
         </div>
     </a>
 </div>
+```
+
+### Optional mobile backdrop
+
+Replace only the backdrop `<img>` in the first `background-layer` with the appropriate `<picture>` below. Keep the grain and foreground unchanged. The existing backdrop loads from 768px up. Below 768px the browser uses the portrait fallback. Add the mobile files to your banner folder before using these snippets. The shared demo uses the mobile backdrop below. The themed demo uses one backdrop per theme at all widths.
+
+**Shared artwork** uses four files in total when you add `bg-mobile.svg`.
+
+```html
+<picture>
+    <source media="(min-width: 768px)"
+            srcset="/images/banners/evergreen/excavator-guide/bg.svg">
+    <img src="/images/banners/evergreen/excavator-guide/bg-mobile.svg" alt="">
+</picture>
+```
+
+**Themed artwork** uses eight files in total when you add `bg-light-mobile.svg` and `bg-dark-mobile.svg`.
+
+```html
+<picture>
+    <source media="(min-width: 768px)"
+            data-light="/images/banners/evergreen/excavator-comparison/bg-light.svg"
+            data-dark="/images/banners/evergreen/excavator-comparison/bg-dark.svg">
+    <img data-light="/images/banners/evergreen/excavator-comparison/bg-light-mobile.svg"
+         data-dark="/images/banners/evergreen/excavator-comparison/bg-dark-mobile.svg" alt="">
+</picture>
 ```
 
 ## Layout

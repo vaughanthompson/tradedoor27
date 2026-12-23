@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1680" width="1200" height="1680">
+  <defs>
+    <radialGradient id="light" cx="54%" cy="69%" r="60%">
+      <stop stop-color="#438675"/>
+      <stop offset=".7" stop-color="#133c36"/>
+      <stop offset="1" stop-color="#0a2927"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 56V0H56" stroke="#ccffee" stroke-opacity=".12" fill="none"/>
+    </pattern>
+    <g id="rings" fill="none" stroke="#acf2cf" stroke-opacity=".17">
+      <circle r="330"/><circle r="368"/><circle r="406"/>
+      <circle r="444"/><circle r="482"/><circle r="520"/>
+    </g>
+  </defs>
+  <path fill="url(#light)" d="M0 0h1200v1680H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v1680H0z"/>
+  <use href="#rings" x="660" y="1160"/>
+</svg>
